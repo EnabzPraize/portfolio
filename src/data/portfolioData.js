@@ -7,14 +7,17 @@
 export const developerInfo = {
   name: "Alex Rivera", // Replace with your name or brand
   title: "Mobile & Full-Stack Developer",
-  email: "alex.dev.contact@example.com",
+  // REPLACE WITH YOUR ACTUAL EMAIL ADDRESS BELOW
+  email: "YOUR_EMAIL", 
   location: "Available Worldwide (Remote)",
   bio: "Specializing in Flutter cross-platform mobile apps, Firebase backend architecture, and clean user interfaces.",
   socials: {
-    github: "https://github.com/your-username",
+    // REPLACE WITH YOUR GITHUB PROFILE OR REPOSITORY URL
+    github: "YOUR_GITHUB_REPOSITORY_URL",
     linkedin: "https://linkedin.com/in/your-profile",
-    upwork: "https://www.upwork.com/freelancers/~yourid",
-    twitter: "https://twitter.com/your-handle",
+    // UPWORK PROFILE URL (Leave as empty string "" until you have an active profile URL)
+    upwork: "", 
+    twitter: "",
   }
 };
 
@@ -22,12 +25,11 @@ export const projectData = {
   title: "Expense Tracker",
   label: "FEATURED PROJECT",
   subtitle: "A modern mobile expense management application built with Flutter and Firebase.",
-  shortDescription: "Expense Tracker is a mobile application designed to help users record, categorize, and manage their financial transactions with real-time analytics, budgeting, and secure cloud synchronization.",
+  shortDescription: "A completed Flutter mobile application developed to provide users with a structured way to track income, expenses, budgets, transactions, and personal financial activity.",
   
   links: {
-    github: "https://github.com/your-username/expense-tracker", // Editable GitHub URL
-    liveDemo: "#", // Editable Live Demo URL
-    appDownload: "#", // Editable App Download URL
+    // REPLACE WITH YOUR ACTUAL GITHUB REPOSITORY URL BELOW
+    github: "YOUR_GITHUB_REPOSITORY_URL",
   },
 
   heroImage: "/images/expense-tracker/hero.png",
@@ -39,15 +41,15 @@ export const projectData = {
     { label: "Development", value: "Flutter & Dart", icon: "Code2" },
     { label: "Backend", value: "Firebase", icon: "Database" },
     { label: "Role", value: "Developer", icon: "UserCheck" },
-    { label: "Status", value: "Completed", icon: "CheckCircle2" },
+    { label: "Status", value: "Completed Project", icon: "CheckCircle2" },
   ],
 
   // Section 4: Project Overview
   overview: {
     title: "Project Overview",
     paragraphs: [
-      "Expense Tracker is a mobile application designed to help users record and manage their financial transactions seamlessly on both Android and iOS platforms.",
-      "Users can track both debit and credit transactions, categorize spending, view transaction history, monitor budgets, and manage their financial information in real-time.",
+      "Expense Tracker is a completed Flutter mobile application developed to provide users with a structured way to track income, expenses, budgets, transactions, and personal financial activity.",
+      "Users can track both debit and credit transactions, categorize spending, view transaction history, monitor budgets, and manage their financial information efficiently.",
       "The application utilizes Firebase for authentication and persistent cloud storage, paired with structured state management (Provider & ChangeNotifier) to keep the user interface responsive, reactive, and maintainable."
     ]
   },
@@ -135,7 +137,7 @@ export const projectData = {
     {
       id: 2,
       title: "Home Dashboard",
-      caption: "Main dashboard with real-time net balance, monthly income, and expense summary.",
+      caption: "Main dashboard showcasing real-time balance, recent transactions, and quick action shortcuts.",
       path: "/images/expense-tracker/home.png",
       tag: "Dashboard"
     },
@@ -187,13 +189,13 @@ export const projectData = {
   technicalHighlights: [
     {
       title: "Firebase Integration",
-      description: "Firebase Authentication handles secure sign-in and session persistence, while Firebase Realtime Database ensures real-time cloud data storage and seamless device synchronization.",
+      description: "Firebase Authentication handles secure sign-in and session persistence, while Firebase Realtime Database ensures real-time cloud data storage and device synchronization.",
       badge: "Backend & Storage",
       icon: "CloudLightning"
     },
     {
       title: "State Management",
-      description: "Utilized Provider and ChangeNotifier patterns to manage app-wide state cleanly, isolating business logic from UI widgets and guaranteeing instant UI re-renders.",
+      description: "Utilized Provider and ChangeNotifier patterns to manage app-wide state cleanly, isolating business logic from UI widgets and guaranteeing reactive UI re-renders.",
       badge: "Architecture",
       icon: "Workflow"
     },
@@ -271,13 +273,15 @@ export const projectData = {
     }
   ],
 
-  // Section 11: Results / Outcome
+  // Section 11: Results / Outcome (Non-numerical, honest project status)
   outcome: {
-    summary: "The result is a functional cross-platform expense management application that combines transaction tracking, budgeting, financial visualization, authentication, persistent data storage, and wallet functionality into a single mobile experience.",
-    statistics: [
-      { label: "User Satisfaction", value: "[Add project statistic here]", note: "Client metric placeholder" },
-      { label: "Platforms Supported", value: "iOS & Android", note: "Flutter Cross-Platform" },
-      { label: "Data Latency", value: "[Add project statistic here]", note: "Real-time Firebase sync" },
+    title: "Project Outcome",
+    statusBadge: "Completed Application Project",
+    summary: "A completed Flutter mobile application developed to provide users with a structured way to track income, expenses, budgets, transactions, and personal financial activity. It combines transaction tracking, budgeting, financial visualization, authentication, persistent data storage, and wallet functionality into a single mobile experience.",
+    details: [
+      { label: "Project Status", value: "Completed Project", note: "Mobile Case Study" },
+      { label: "Platform Focus", value: "Android & iOS", note: "Flutter Cross-Platform" },
+      { label: "Architecture", value: "Provider & Firebase", note: "Reactive State & Cloud Storage" },
     ]
   }
 };

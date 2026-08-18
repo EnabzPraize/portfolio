@@ -8,6 +8,10 @@ export default function Footer() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const hasUpwork = Boolean(developerInfo.socials.upwork && developerInfo.socials.upwork.trim() !== "");
+  const hasGithub = Boolean(developerInfo.socials.github && developerInfo.socials.github.trim() !== "");
+  const hasLinkedin = Boolean(developerInfo.socials.linkedin && developerInfo.socials.linkedin.trim() !== "");
+
   return (
     <footer className="bg-slate-950 border-t border-slate-900 pt-16 pb-12 text-slate-400 text-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -47,39 +51,45 @@ export default function Footer() {
           {/* Col 3: Social & Contact */}
           <div className="md:col-span-4 space-y-3 text-left">
             <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200">
-              Connect & Hire
+              Connect & Direct Contact
             </h4>
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href={developerInfo.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-indigo-500/50 hover:bg-slate-800 transition-all"
-                title="GitHub Profile"
-              >
-                <GithubIcon className="w-5 h-5" />
-              </a>
+              {hasGithub && (
+                <a
+                  href={developerInfo.socials.github}
+                  target={developerInfo.socials.github === 'YOUR_GITHUB_REPOSITORY_URL' ? '_self' : '_blank'}
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-indigo-500/50 hover:bg-slate-800 transition-all"
+                  title="GitHub Profile"
+                >
+                  <GithubIcon className="w-5 h-5" />
+                </a>
+              )}
 
-              <a
-                href={developerInfo.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-indigo-500/50 hover:bg-slate-800 transition-all"
-                title="LinkedIn Profile"
-              >
-                <LinkedinIcon className="w-5 h-5" />
-              </a>
+              {hasLinkedin && (
+                <a
+                  href={developerInfo.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-indigo-500/50 hover:bg-slate-800 transition-all"
+                  title="LinkedIn Profile"
+                >
+                  <LinkedinIcon className="w-5 h-5" />
+                </a>
+              )}
 
-              <a
-                href={developerInfo.socials.upwork}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-medium text-slate-300 hover:text-white hover:border-indigo-500/50 hover:bg-slate-800 transition-all inline-flex items-center gap-1.5"
-                title="Upwork Profile"
-              >
-                <span>Upwork Profile</span>
-                <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-              </a>
+              {hasUpwork && (
+                <a
+                  href={developerInfo.socials.upwork}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-medium text-slate-300 hover:text-white hover:border-indigo-500/50 hover:bg-slate-800 transition-all inline-flex items-center gap-1.5"
+                  title="Upwork Profile"
+                >
+                  <span>Upwork Profile</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                </a>
+              )}
 
               <a
                 href={`mailto:${developerInfo.email}`}
@@ -90,7 +100,7 @@ export default function Footer() {
               </a>
             </div>
             <p className="text-xs text-slate-500 font-mono pt-1">
-              Direct Contact: {developerInfo.email}
+              Direct Email: {developerInfo.email}
             </p>
           </div>
 

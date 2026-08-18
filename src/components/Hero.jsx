@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Sparkles, TrendingUp, ShieldCheck, ArrowRight } from 'lucide-react';
+import { ExternalLink, Sparkles, Layers, ShieldCheck, ArrowRight } from 'lucide-react';
 import { projectData } from '../data/portfolioData';
 import ImageWithFallback from './ImageWithFallback';
 import { GithubIcon } from './Icons';
@@ -55,7 +55,7 @@ export default function Hero() {
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300">
                 <span className="w-2 h-2 rounded-full bg-amber-400" />
-                Firebase Realtime Cloud
+                Firebase Cloud Sync
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
@@ -63,53 +63,55 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* CTA Buttons */}
+            {/* CTA Buttons (Only Explore Showcase & GitHub repository placeholder) */}
             <div className="flex flex-wrap items-center gap-4 pt-4">
               <a
                 href="#showcase"
                 onClick={scrollToShowcase}
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all shadow-lg shadow-indigo-600/25 active:scale-95"
               >
-                <span>View Project</span>
+                <span>Explore Showcase</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
-              <a
-                href={projectData.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white font-semibold text-sm transition-all active:scale-95"
-              >
-                <GithubIcon className="w-4 h-4" />
-                <span>View GitHub</span>
-                <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-              </a>
+              {projectData.links.github && (
+                <a
+                  href={projectData.links.github}
+                  target={projectData.links.github === 'YOUR_GITHUB_REPOSITORY_URL' ? '_self' : '_blank'}
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white font-semibold text-sm transition-all active:scale-95"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                  <span>View GitHub</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                </a>
+              )}
             </div>
 
           </div>
 
-          {/* Right Column: App Mockup Preview Area with Floating Cards */}
+          {/* Right Column: App Mockup Preview Area with Floating Technical Cards */}
           <div className="lg:col-span-5 relative flex justify-center">
             
-            {/* Floating Card Top-Right */}
+            {/* Technical Floating Card Top-Right */}
             <div className="absolute -top-4 -right-2 sm:-right-4 z-20 hidden sm:flex items-center gap-3 p-3.5 rounded-xl glass-panel shadow-2xl animate-float-slow">
-              <div className="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                <TrendingUp className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-lg bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                <Layers className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-[11px] font-mono text-slate-400 uppercase">Monthly Savings</p>
-                <p className="text-sm font-bold text-white">+24.5% Income</p>
+                <p className="text-[11px] font-mono text-slate-400 uppercase">Architecture</p>
+                <p className="text-sm font-bold text-white">Flutter & Dart</p>
               </div>
             </div>
 
-            {/* Floating Card Bottom-Left */}
+            {/* Technical Floating Card Bottom-Left */}
             <div className="absolute -bottom-6 -left-2 sm:-left-4 z-20 hidden sm:flex items-center gap-3 p-3.5 rounded-xl glass-panel shadow-2xl animate-float-slow [animation-delay:2s]">
-              <div className="w-9 h-9 rounded-lg bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+              <div className="w-9 h-9 rounded-lg bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-[11px] font-mono text-slate-400 uppercase">Firebase Auth</p>
-                <p className="text-sm font-bold text-white">Encrypted & Realtime</p>
+                <p className="text-[11px] font-mono text-slate-400 uppercase">Backend Services</p>
+                <p className="text-sm font-bold text-white">Firebase Auth & DB</p>
               </div>
             </div>
 
@@ -124,7 +126,7 @@ export default function Hero() {
                 src={projectData.heroImage}
                 alt="Expense Tracker Mobile Application Preview"
                 caption="Main Dashboard & Real-Time Expense Analytics"
-                tag="Flutter App Hero"
+                tag="Flutter App Showcase"
                 isHero={true}
                 className="w-full rounded-[2rem] border-slate-800"
               />

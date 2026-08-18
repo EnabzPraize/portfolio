@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Sparkles, TrendingUp, CheckCircle } from 'lucide-react';
+import { Award, CheckCircle2 } from 'lucide-react';
 import { projectData } from '../data/portfolioData';
 
 export default function ProjectOutcome() {
@@ -12,26 +12,27 @@ export default function ProjectOutcome() {
 
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider">
             <Award className="w-4 h-4" />
-            <span>Final Deliverable</span>
+            <span>{projectData.outcome.statusBadge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Project Outcome
+            {projectData.outcome.title}
           </h2>
 
           <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal">
             "{projectData.outcome.summary}"
           </p>
 
-          {/* Stat Cards with clearly marked placeholders */}
+          {/* Honest Project Details (Non-numerical architecture & status cards) */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-800/80">
-            {projectData.outcome.statistics.map((stat, idx) => (
+            {projectData.outcome.details.map((detail, idx) => (
               <div key={idx} className="p-4 rounded-xl bg-slate-900/80 border border-slate-800/80 text-center">
-                <p className="text-xl sm:text-2xl font-bold text-indigo-400 font-mono mb-1">
-                  {stat.value}
-                </p>
-                <p className="text-xs font-semibold text-slate-300">{stat.label}</p>
-                <p className="text-[10px] text-slate-500 font-mono mt-1">{stat.note}</p>
+                <div className="flex items-center justify-center gap-1.5 text-indigo-400 font-mono font-bold text-base mb-1">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <span>{detail.value}</span>
+                </div>
+                <p className="text-xs font-semibold text-slate-300">{detail.label}</p>
+                <p className="text-[10px] text-slate-500 font-mono mt-1">{detail.note}</p>
               </div>
             ))}
           </div>

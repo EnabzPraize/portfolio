@@ -1,8 +1,10 @@
 import React from 'react';
-import { ArrowRight, Mail, ExternalLink, Sparkles, MessageSquare } from 'lucide-react';
+import { ArrowRight, Mail, ExternalLink, MessageSquare } from 'lucide-react';
 import { developerInfo } from '../data/portfolioData';
 
 export default function FinalCTA() {
+  const hasUpworkLink = Boolean(developerInfo.socials.upwork && developerInfo.socials.upwork.trim() !== "");
+
   return (
     <section id="contact" className="py-20 lg:py-28 bg-slate-950/90 border-t border-slate-900 relative overflow-hidden">
       
@@ -15,7 +17,7 @@ export default function FinalCTA() {
           
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider">
             <MessageSquare className="w-4 h-4" />
-            <span>Open for Hire & Freelance Contracts</span>
+            <span>Open for Software Development Projects</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
@@ -36,21 +38,24 @@ export default function FinalCTA() {
               <ArrowRight className="w-5 h-5" />
             </a>
 
-            <a
-              href={developerInfo.socials.upwork}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 hover:text-white font-semibold text-base transition-all active:scale-95"
-            >
-              <span>Hire on Upwork</span>
-              <ExternalLink className="w-4 h-4 text-slate-400" />
-            </a>
+            {/* Conditionally render Upwork button only when a real URL is provided */}
+            {hasUpworkLink && (
+              <a
+                href={developerInfo.socials.upwork}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 hover:text-white font-semibold text-base transition-all active:scale-95"
+              >
+                <span>Hire on Upwork</span>
+                <ExternalLink className="w-4 h-4 text-slate-400" />
+              </a>
+            )}
           </div>
 
           <div className="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-slate-400">
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              Fast Turnaround & Quality Code
+              Clean Code & Scalable Architecture
             </span>
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-cyan-400" />
