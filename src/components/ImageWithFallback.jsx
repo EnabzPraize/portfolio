@@ -3,8 +3,8 @@ import { Smartphone, Image as ImageIcon, Sparkles } from 'lucide-react';
 
 /**
  * ImageWithFallback
- * Tries to render the local image path provided (e.g. /images/expense-tracker/home.png).
- * If the image is not yet uploaded by the user, gracefully displays a sleek mobile mockup card.
+ * Tries to render the local image path provided (e.g. /assets/hero1.jpg).
+ * If the image is not yet loaded or fails, gracefully displays a sleek mockup card.
  */
 export default function ImageWithFallback({ 
   src, 
@@ -12,31 +12,33 @@ export default function ImageWithFallback({
   caption, 
   tag,
   className = "", 
-  aspectRatio = "aspect-[9/16]", 
+  objectFit = "cover",
   isHero = false 
 }) {
   const [imageError, setImageError] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
 
+  const isContain = objectFit === "contain";
+
   return (
-    <div className={`relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 shadow-2xl transition-all duration-300 group ${className}`}>
+    <div className={`relative ${isContain ? '' : 'overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 shadow-md'} transition-all duration-300 group ${className}`}>
       {!imageError ? (
         <img
           src={src}
           alt={alt || "Expense Tracker Mobile App"}
           onError={() => setImageError(true)}
           onLoad={() => setImageLoaded(true)}
-          className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${
-            imageLoaded ? 'opacity-100' : 'opacity-0'
+          className={`w-full ${isContain ? 'h-auto object-contain rounded-2xl shadow-sm' : 'h-full object-cover rounded-2xl'} transition-transform duration-500 ${
+            imageLoaded ? 'opacity-100' : 'opacity-0 absolute inset-0'
           }`}
         />
       ) : null}
 
       {/* Fallback Graphic UI Mockup when image file isn't uploaded yet */}
       {(imageError || !imageLoaded) && (
-        <div className={`w-full ${isHero ? 'h-[440px] md:h-[540px]' : 'h-full min-h-[360px]'} flex flex-col justify-between p-6 bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 text-slate-100 relative`}>
+        <div className={`w-full ${isHero ? 'h-[400px] md:h-[500px]' : 'h-full min-h-[360px]'} flex flex-col justify-between p-6 bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 text-slate-100 relative rounded-2xl border border-slate-800`}>
           {/* Subtle grid background pattern */}
-          <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px] opacity-20" />
+          <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px] opacity-20 rounded-2xl" />
           
           {/* Header Bar inside Mobile Frame */}
           <div className="relative z-10 flex items-center justify-between border-b border-slate-800 pb-3">

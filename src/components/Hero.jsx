@@ -21,10 +21,10 @@ export default function Hero() {
       <div className="absolute top-1/3 right-10 w-[300px] h-[300px] bg-emerald-500/10 blur-[100px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           
           {/* Left Column: Text & CTAs */}
-          <div className="lg:col-span-7 space-y-6 text-left">
+          <div className="lg:col-span-6 space-y-6 text-left">
             
             {/* Small Label */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider">
@@ -63,7 +63,7 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* CTA Buttons (Only Explore Showcase & GitHub repository placeholder) */}
+            {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-4">
               <a
                 href="#showcase"
@@ -90,45 +90,41 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: App Mockup Preview Area with Floating Technical Cards */}
-          <div className="lg:col-span-5 relative flex justify-center">
+          {/* Right Column: Prominent 3-Phone Showcase Image Display */}
+          <div className="lg:col-span-6 relative flex justify-center w-full">
             
-            {/* Technical Floating Card Top-Right */}
-            <div className="absolute -top-4 -right-2 sm:-right-4 z-20 hidden sm:flex items-center gap-3 p-3.5 rounded-xl glass-panel shadow-2xl animate-float-slow">
-              <div className="w-9 h-9 rounded-lg bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-                <Layers className="w-5 h-5" />
+            {/* Technical Floating Badge Top-Right */}
+            <div className="absolute -top-6 right-0 z-20 hidden sm:flex items-center gap-3 p-3 rounded-xl glass-panel shadow-sm">
+              <div className="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                <Layers className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[11px] font-mono text-slate-400 uppercase">Architecture</p>
-                <p className="text-sm font-bold text-white">Flutter & Dart</p>
+                <p className="text-[10px] font-mono text-slate-400 uppercase">Architecture</p>
+                <p className="text-xs font-bold text-white">Flutter & Dart</p>
               </div>
             </div>
 
-            {/* Technical Floating Card Bottom-Left */}
-            <div className="absolute -bottom-6 -left-2 sm:-left-4 z-20 hidden sm:flex items-center gap-3 p-3.5 rounded-xl glass-panel shadow-2xl animate-float-slow [animation-delay:2s]">
-              <div className="w-9 h-9 rounded-lg bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
-                <ShieldCheck className="w-5 h-5" />
+            {/* Technical Floating Badge Bottom-Left */}
+            <div className="absolute -bottom-6 left-0 z-20 hidden sm:flex items-center gap-3 p-3 rounded-xl glass-panel shadow-sm">
+              <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                <ShieldCheck className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[11px] font-mono text-slate-400 uppercase">Backend Services</p>
-                <p className="text-sm font-bold text-white">Firebase Auth & DB</p>
+                <p className="text-[10px] font-mono text-slate-400 uppercase">Backend Services</p>
+                <p className="text-xs font-bold text-white">Firebase Auth & DB</p>
               </div>
             </div>
 
-            {/* Main Mobile Screen Mockup Container */}
-            <div className="w-full max-w-[340px] sm:max-w-[380px] p-2 bg-gradient-to-b from-slate-800/80 to-slate-900/90 rounded-[2.5rem] border border-slate-700/60 shadow-2xl shadow-indigo-950/50">
-              {/* Device Bezel Top Notch */}
-              <div className="relative pt-2 pb-1 flex justify-center mb-1">
-                <div className="w-24 h-4 bg-slate-950 rounded-full border border-slate-800" />
-              </div>
-              
+            {/* Spacious Container preserving original aspect ratio and clear visibility for all 3 phones */}
+            <div className="w-full max-w-xl lg:max-w-2xl p-2 sm:p-4 rounded-3xl bg-slate-900/40 border border-slate-800/60 shadow-sm backdrop-blur-sm flex items-center justify-center">
               <ImageWithFallback
                 src={projectData.heroImage}
-                alt="Expense Tracker Mobile Application Preview"
-                caption="Main Dashboard & Real-Time Expense Analytics"
-                tag="Flutter App Showcase"
+                alt="Expense Tracker Mobile Application Showcase - Three Screens Preview"
+                caption="Three Screens Mobile App Showcase"
+                tag="Expense Tracker Hero"
                 isHero={true}
-                className="w-full rounded-[2rem] border-slate-800"
+                objectFit="contain"
+                className="w-full h-auto max-h-[550px]"
               />
             </div>
 

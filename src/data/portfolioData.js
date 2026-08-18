@@ -5,15 +5,15 @@
  */
 
 export const developerInfo = {
-  name: "Alex Rivera", // Replace with your name or brand
-  title: "Mobile & Full-Stack Developer",
+  name: "Enaburekhan Praise", // Replace with your name or brand
+  title: "Flutter & React.js Developer | Firebase",
   // REPLACE WITH YOUR ACTUAL EMAIL ADDRESS BELOW
-  email: "YOUR_EMAIL", 
+  email: "enaburekhanpraise@gmail.com", 
   location: "Available Worldwide (Remote)",
-  bio: "Specializing in Flutter cross-platform mobile apps, Firebase backend architecture, and clean user interfaces.",
+  bio: "Specializing in Flutter cross-platform mobile applications, React.js web development, Firebase backend architecture, and clean user interfaces.",
   socials: {
     // REPLACE WITH YOUR GITHUB PROFILE OR REPOSITORY URL
-    github: "YOUR_GITHUB_REPOSITORY_URL",
+    github: "https://github.com/EnabzPraize/portfolio.git",
     linkedin: "https://linkedin.com/in/your-profile",
     // UPWORK PROFILE URL (Leave as empty string "" until you have an active profile URL)
     upwork: "", 
@@ -29,10 +29,12 @@ export const projectData = {
   
   links: {
     // REPLACE WITH YOUR ACTUAL GITHUB REPOSITORY URL BELOW
-    github: "YOUR_GITHUB_REPOSITORY_URL",
+    github: "https://github.com/EnabzPraize/portfolio.git",
   },
 
-  heroImage: "/images/expense-tracker/hero.png",
+  // heroImage: "/images/expense-tracker/hero.png",
+  heroImage: "/assets/hero1.jpg",
+
 
   // Section 3: Project Information Grid
   infoGrid: [
