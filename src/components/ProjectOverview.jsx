@@ -1,8 +1,8 @@
 import React from 'react';
-import { FileText, Shield, Sparkles, Check } from 'lucide-react';
-import { projectData } from '../data/portfolioData';
+import { FileText, Shield, Check } from 'lucide-react';
+import { projects } from '../data/portfolioData';
 
-export default function ProjectOverview() {
+export default function ProjectOverview({ project = projects[0] }) {
   return (
     <section id="overview" className="py-20 lg:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -13,7 +13,7 @@ export default function ProjectOverview() {
             <span>Core Summary</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            {projectData.overview.title}
+            {project.overview.title}
           </h2>
         </div>
 
@@ -23,7 +23,7 @@ export default function ProjectOverview() {
           <div className="lg:col-span-8 p-8 sm:p-10 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm space-y-6 text-left relative overflow-hidden">
             <div className="absolute top-0 right-0 w-48 h-48 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
             
-            {projectData.overview.paragraphs.map((paragraph, idx) => (
+            {project.overview.paragraphs.map((paragraph, idx) => (
               <p key={idx} className="text-slate-300 text-base sm:text-lg leading-relaxed">
                 {paragraph}
               </p>
@@ -34,25 +34,25 @@ export default function ProjectOverview() {
                 <div className="p-1.5 rounded-md bg-indigo-500/10 text-indigo-400 mt-0.5">
                   <Check className="w-4 h-4" />
                 </div>
-                <p className="text-sm text-slate-300 font-medium">Cross-platform iOS & Android support</p>
+                <p className="text-sm text-slate-300 font-medium">Clean, component-based structure</p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="p-1.5 rounded-md bg-indigo-500/10 text-indigo-400 mt-0.5">
                   <Check className="w-4 h-4" />
                 </div>
-                <p className="text-sm text-slate-300 font-medium">Firebase cloud synchronization</p>
+                <p className="text-sm text-slate-300 font-medium">Responsive cross-device layout</p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="p-1.5 rounded-md bg-indigo-500/10 text-indigo-400 mt-0.5">
                   <Check className="w-4 h-4" />
                 </div>
-                <p className="text-sm text-slate-300 font-medium">Provider state reactive architecture</p>
+                <p className="text-sm text-slate-300 font-medium">Intuitive user experience flow</p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="p-1.5 rounded-md bg-indigo-500/10 text-indigo-400 mt-0.5">
                   <Check className="w-4 h-4" />
                 </div>
-                <p className="text-sm text-slate-300 font-medium">Categorized Debit & Credit auditing</p>
+                <p className="text-sm text-slate-300 font-medium">Modular codebase organization</p>
               </div>
             </div>
           </div>
@@ -67,14 +67,14 @@ export default function ProjectOverview() {
                 Client-Ready Architecture
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed mb-6">
-                Engineered with modular code organization, scalable state containers, and decoupled Firebase service handlers to ensure production reliability and easy future feature expansion.
+                Engineered with clean code organization, scalable state/component containers, and responsive styling to ensure production reliability and effortless future feature expansion.
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
-              <span className="text-xs font-mono text-indigo-400 uppercase tracking-wider block">Target Audience</span>
+              <span className="text-xs font-mono text-indigo-400 uppercase tracking-wider block">Target Focus</span>
               <p className="text-xs text-slate-300">
-                Individuals, freelancers, and small business owners seeking effortless personal expense tracking and financial clarity.
+                {project.shortDescription}
               </p>
             </div>
           </div>

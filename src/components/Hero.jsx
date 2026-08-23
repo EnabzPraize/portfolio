@@ -1,10 +1,10 @@
 import React from 'react';
-import { ExternalLink, Sparkles, Layers, ShieldCheck, ArrowRight } from 'lucide-react';
-import { projectData } from '../data/portfolioData';
+import { ExternalLink, Sparkles, Layers, ShieldCheck, ArrowRight, Code2 } from 'lucide-react';
+import { projects } from '../data/portfolioData';
 import ImageWithFallback from './ImageWithFallback';
 import { GithubIcon } from './Icons';
 
-export default function Hero() {
+export default function Hero({ project = projects[0] }) {
   const scrollToShowcase = (e) => {
     e.preventDefault();
     const element = document.querySelector('#showcase');
@@ -13,6 +13,8 @@ export default function Hero() {
       window.scrollTo({ top: offsetTop, behavior: 'smooth' });
     }
   };
+
+  const isMobile = project.category === "Mobile Application";
 
   return (
     <section id="hero" className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
@@ -29,38 +31,32 @@ export default function Hero() {
             {/* Small Label */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{projectData.label}</span>
+              <span>{project.label}</span>
             </div>
 
             {/* Large Heading */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
-              {projectData.title}
+              {project.title}
             </h1>
 
             {/* Subtitle */}
             <p className="text-xl sm:text-2xl font-medium text-slate-300 leading-relaxed">
-              {projectData.subtitle}
+              {project.subtitle}
             </p>
 
             {/* Intro Paragraph */}
             <p className="text-base text-slate-400 max-w-2xl leading-relaxed">
-              {projectData.shortDescription}
+              {project.shortDescription}
             </p>
 
             {/* Feature Badges */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300">
-                <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                Flutter & Dart
-              </div>
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300">
-                <span className="w-2 h-2 rounded-full bg-amber-400" />
-                Firebase Cloud Sync
-              </div>
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                Provider State
-              </div>
+              {project.techStack.slice(0, 3).map((tech, idx) => (
+                <div key={idx} className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300">
+                  <span className={`w-2 h-2 rounded-full ${idx === 0 ? 'bg-cyan-400' : idx === 1 ? 'bg-amber-400' : 'bg-emerald-400'}`} />
+                  {tech.name}
+                </div>
+              ))}
             </div>
 
             {/* CTA Buttons */}
@@ -74,10 +70,10 @@ export default function Hero() {
                 <ArrowRight className="w-4 h-4" />
               </a>
 
-              {projectData.links.github && (
+              {project.links?.github && (
                 <a
-                  href={projectData.links.github}
-                  target={projectData.links.github === 'YOUR_GITHUB_REPOSITORY_URL' ? '_self' : '_blank'}
+                  href={project.links.github}
+                  target={project.links.github === 'YOUR_GITHUB_REPOSITORY_URL' || project.links.github === '#' ? '_self' : '_blank'}
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white font-semibold text-sm transition-all active:scale-95"
                 >
@@ -90,7 +86,7 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: Prominent 3-Phone Showcase Image Display */}
+          {/* Right Column: Prominent Showcase Image Display */}
           <div className="lg:col-span-6 relative flex justify-center w-full">
             
             {/* Technical Floating Badge Top-Right */}
@@ -99,31 +95,31 @@ export default function Hero() {
                 <Layers className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[10px] font-mono text-slate-400 uppercase">Architecture</p>
-                <p className="text-xs font-bold text-white">Flutter & Dart</p>
+                <p className="text-[10px] font-mono text-slate-400 uppercase">Category</p>
+                <p className="text-xs font-bold text-white">{project.category}</p>
               </div>
             </div>
 
             {/* Technical Floating Badge Bottom-Left */}
             <div className="absolute -bottom-6 left-0 z-20 hidden sm:flex items-center gap-3 p-3 rounded-xl glass-panel shadow-sm">
-              <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
-                <ShieldCheck className="w-4 h-4" />
+              <div className="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                <Code2 className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[10px] font-mono text-slate-400 uppercase">Backend Services</p>
-                <p className="text-xs font-bold text-white">Firebase Auth & DB</p>
+                <p className="text-[10px] font-mono text-slate-400 uppercase">Architecture</p>
+                <p className="text-xs font-bold text-white">{project.techStack[0]?.name || "Component Based"}</p>
               </div>
             </div>
 
-            {/* Spacious Container preserving original aspect ratio and clear visibility for all 3 phones */}
+            {/* Spacious Container preserving original aspect ratio */}
             <div className="w-full max-w-xl lg:max-w-2xl p-2 sm:p-4 rounded-3xl bg-slate-900/40 border border-slate-800/60 shadow-sm backdrop-blur-sm flex items-center justify-center">
               <ImageWithFallback
-                src={projectData.heroImage}
-                alt="Expense Tracker Mobile Application Showcase - Three Screens Preview"
-                caption="Three Screens Mobile App Showcase"
-                tag="Expense Tracker Hero"
+                src={project.heroImage}
+                alt={`${project.title} Preview`}
+                caption={project.subtitle}
+                tag={project.label}
                 isHero={true}
-                objectFit="contain"
+                objectFit={project.heroObjectFit || "contain"}
                 className="w-full h-auto max-h-[550px]"
               />
             </div>

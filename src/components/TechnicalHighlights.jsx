@@ -1,14 +1,16 @@
 import React from 'react';
-import { CloudLightning, Workflow, DatabaseBackup, Globe, CreditCard, Sparkles, Cpu } from 'lucide-react';
-import { projectData } from '../data/portfolioData';
+import { CloudLightning, Workflow, DatabaseBackup, Globe, CreditCard, Sparkles, Cpu, Smartphone } from 'lucide-react';
+import { projects } from '../data/portfolioData';
 
-export default function TechnicalHighlights() {
+export default function TechnicalHighlights({ project = projects[0] }) {
   const iconMap = {
     CloudLightning: <CloudLightning className="w-6 h-6 text-amber-400" />,
     Workflow: <Workflow className="w-6 h-6 text-indigo-400" />,
     DatabaseBackup: <DatabaseBackup className="w-6 h-6 text-cyan-400" />,
     Globe: <Globe className="w-6 h-6 text-blue-400" />,
     CreditCard: <CreditCard className="w-6 h-6 text-emerald-400" />,
+    Smartphone: <Smartphone className="w-6 h-6 text-cyan-400" />,
+    Cpu: <Cpu className="w-6 h-6 text-indigo-400" />,
   };
 
   return (
@@ -25,13 +27,13 @@ export default function TechnicalHighlights() {
             Technical Highlights
           </h2>
           <p className="mt-4 text-base text-slate-400">
-            A client-friendly overview of how the mobile application is engineered for speed, security, and stability.
+            A technical breakdown of how {project.title} is engineered for speed, responsiveness, and clean architecture.
           </p>
         </div>
 
         {/* Highlights Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {projectData.technicalHighlights.map((item, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          {project.technicalHighlights.map((item, idx) => (
             <div 
               key={idx}
               className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-indigo-500/30 hover:bg-slate-900 transition-all duration-300 text-left flex flex-col justify-between group"

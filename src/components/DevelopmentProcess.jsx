@@ -1,8 +1,8 @@
 import React from 'react';
-import { GitCommit, Sparkles, CheckCircle2 } from 'lucide-react';
-import { projectData } from '../data/portfolioData';
+import { GitCommit, CheckCircle2 } from 'lucide-react';
+import { projects } from '../data/portfolioData';
 
-export default function DevelopmentProcess() {
+export default function DevelopmentProcess({ project = projects[0] }) {
   return (
     <section id="process" className="py-20 lg:py-28 bg-slate-950/80 border-t border-slate-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,17 +17,14 @@ export default function DevelopmentProcess() {
             Development Process
           </h2>
           <p className="mt-4 text-base text-slate-400">
-            A structured, step-by-step approach ensuring clean architecture and client satisfaction.
+            A structured, step-by-step development process ensuring quality execution.
           </p>
         </div>
 
         {/* Responsive Process Timeline */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 relative">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 relative">
           
-          {/* Connector line for desktop */}
-          <div className="hidden md:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-slate-800 -z-0" />
-
-          {projectData.processSteps.map((step, idx) => (
+          {project.processSteps.map((step, idx) => (
             <div 
               key={idx}
               className="relative z-10 p-6 rounded-2xl bg-slate-900/90 border border-slate-800/90 hover:border-indigo-500/40 hover:bg-slate-900 transition-all duration-300 text-left flex flex-col justify-between group"

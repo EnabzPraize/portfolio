@@ -1,8 +1,8 @@
 import React from 'react';
 import { Award, CheckCircle2 } from 'lucide-react';
-import { projectData } from '../data/portfolioData';
+import { projects } from '../data/portfolioData';
 
-export default function ProjectOutcome() {
+export default function ProjectOutcome({ project = projects[0] }) {
   return (
     <section className="py-20 lg:py-28 bg-slate-950/80 border-t border-slate-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -12,20 +12,20 @@ export default function ProjectOutcome() {
 
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider">
             <Award className="w-4 h-4" />
-            <span>{projectData.outcome.statusBadge}</span>
+            <span>{project.outcome.statusBadge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            {projectData.outcome.title}
+            {project.outcome.title}
           </h2>
 
           <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal">
-            "{projectData.outcome.summary}"
+            "{project.outcome.summary}"
           </p>
 
-          {/* Honest Project Details (Non-numerical architecture & status cards) */}
+          {/* Project Outcome Details Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-800/80">
-            {projectData.outcome.details.map((detail, idx) => (
+            {project.outcome.details.map((detail, idx) => (
               <div key={idx} className="p-4 rounded-xl bg-slate-900/80 border border-slate-800/80 text-center">
                 <div className="flex items-center justify-center gap-1.5 text-indigo-400 font-mono font-bold text-base mb-1">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />

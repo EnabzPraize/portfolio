@@ -1,8 +1,8 @@
 import React from 'react';
-import { AlertCircle, CheckCircle2, Sparkles, ShieldAlert } from 'lucide-react';
-import { projectData } from '../data/portfolioData';
+import { AlertCircle, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { projects } from '../data/portfolioData';
 
-export default function ChallengesSolutions() {
+export default function ChallengesSolutions({ project = projects[0] }) {
   return (
     <section id="challenges" className="py-20 lg:py-28 bg-slate-950 border-t border-slate-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,13 +17,13 @@ export default function ChallengesSolutions() {
             Challenges & Solutions
           </h2>
           <p className="mt-4 text-base text-slate-400">
-            Real engineering hurdles encountered during development and how they were resolved.
+            Technical hurdles encountered during the development of {project.title} and how they were resolved.
           </p>
         </div>
 
         {/* Challenges & Solutions Cards List */}
         <div className="space-y-6">
-          {projectData.challenges.map((item) => (
+          {project.challenges.map((item) => (
             <div 
               key={item.id}
               className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-indigo-500/30 transition-all duration-300 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 text-left"

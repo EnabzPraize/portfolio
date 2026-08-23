@@ -1,16 +1,21 @@
 import React from 'react';
-import { Layers, Terminal, Database, KeyRound, Workflow, Globe, CreditCard, GitBranch, Sparkles } from 'lucide-react';
-import { projectData } from '../data/portfolioData';
+import { Layers, Terminal, Database, KeyRound, Workflow, Globe, CreditCard, GitBranch, Sparkles, Code2 } from 'lucide-react';
+import { projects } from '../data/portfolioData';
 import { GithubIcon } from './Icons';
 
-export default function TechStack() {
+export default function TechStack({ project = projects[0] }) {
   const iconMap = {
     "Flutter": <Layers className="w-5 h-5 text-cyan-400" />,
     "Dart": <Terminal className="w-5 h-5 text-indigo-400" />,
+    "React.js": <Code2 className="w-5 h-5 text-cyan-400" />,
+    "Tailwind CSS": <Layers className="w-5 h-5 text-sky-400" />,
+    "JavaScript": <Terminal className="w-5 h-5 text-amber-400" />,
     "Firebase Authentication": <KeyRound className="w-5 h-5 text-amber-400" />,
     "Firebase Realtime Database": <Database className="w-5 h-5 text-amber-500" />,
     "Provider": <Workflow className="w-5 h-5 text-emerald-400" />,
     "REST APIs": <Globe className="w-5 h-5 text-blue-400" />,
+    "[Backend / Database]": <Database className="w-5 h-5 text-slate-400" />,
+    "[API / External Services]": <Globe className="w-5 h-5 text-slate-400" />,
     "Flutterwave": <CreditCard className="w-5 h-5 text-violet-400" />,
     "Git": <GitBranch className="w-5 h-5 text-orange-400" />,
     "GitHub": <GithubIcon className="w-5 h-5 text-slate-200" />,
@@ -29,12 +34,12 @@ export default function TechStack() {
             Technology Stack
           </h2>
           <p className="mt-4 text-base text-slate-400">
-            Carefully selected tools and frameworks powering the mobile application.
+            Tools and frameworks powering the {project.title} project.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projectData.techStack.map((tech, idx) => (
+          {project.techStack.map((tech, idx) => (
             <div
               key={idx}
               className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-indigo-500/40 hover:bg-slate-900 transition-all duration-300 flex items-center gap-4 text-left group"

@@ -9,11 +9,16 @@ import {
   Wallet, 
   Cloud, 
   Cpu, 
-  Sparkles 
+  Sparkles,
+  Briefcase,
+  Search,
+  FileText,
+  Code2,
+  Smartphone
 } from 'lucide-react';
-import { projectData } from '../data/portfolioData';
+import { projects } from '../data/portfolioData';
 
-export default function KeyFeatures() {
+export default function KeyFeatures({ project = projects[0] }) {
   const iconMap = {
     ShieldCheck: <ShieldCheck className="w-6 h-6 text-indigo-400" />,
     TrendingUp: <TrendingUp className="w-6 h-6 text-emerald-400" />,
@@ -23,7 +28,12 @@ export default function KeyFeatures() {
     BarChart3: <BarChart3 className="w-6 h-6 text-blue-400" />,
     Wallet: <Wallet className="w-6 h-6 text-emerald-400" />,
     Cloud: <Cloud className="w-6 h-6 text-sky-400" />,
-    Cpu: <Cpu className="w-6 h-6 text-indigo-400" />
+    Cpu: <Cpu className="w-6 h-6 text-indigo-400" />,
+    Briefcase: <Briefcase className="w-6 h-6 text-indigo-400" />,
+    Search: <Search className="w-6 h-6 text-cyan-400" />,
+    FileText: <FileText className="w-6 h-6 text-amber-400" />,
+    Code2: <Code2 className="w-6 h-6 text-emerald-400" />,
+    Smartphone: <Smartphone className="w-6 h-6 text-violet-400" />,
   };
 
   return (
@@ -34,19 +44,19 @@ export default function KeyFeatures() {
         <div className="max-w-3xl mx-auto text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider mb-4">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>App Capabilities</span>
+            <span>Platform Capabilities</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Key Features
           </h2>
           <p className="mt-4 text-base text-slate-400">
-            Comprehensive financial management tools designed for high performance and effortless user experience.
+            Comprehensive functionalities built for seamless interaction and performance.
           </p>
         </div>
 
         {/* Features Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {projectData.features.map((feature) => (
+          {project.features.map((feature) => (
             <div 
               key={feature.id}
               className="p-6 sm:p-8 rounded-2xl bg-slate-900/50 border border-slate-800/80 hover:border-indigo-500/40 hover:bg-slate-900/90 transition-all duration-300 group text-left flex flex-col justify-between"
@@ -66,7 +76,7 @@ export default function KeyFeatures() {
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-800/60 flex items-center text-xs font-mono text-slate-500 group-hover:text-indigo-400 transition-colors">
-                <span>Verified Module</span>
+                <span>Verified Feature Module</span>
               </div>
             </div>
           ))}

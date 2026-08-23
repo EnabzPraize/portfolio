@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, Code2, Smartphone } from 'lucide-react';
+import { Menu, X, ArrowRight, Smartphone } from 'lucide-react';
 import { developerInfo } from '../data/portfolioData';
 
 export default function Navbar() {
@@ -15,6 +15,7 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
+    { name: 'Projects', href: '#projects' },
     { name: 'Overview', href: '#overview' },
     { name: 'Features', href: '#features' },
     { name: 'Tech Stack', href: '#tech-stack' },

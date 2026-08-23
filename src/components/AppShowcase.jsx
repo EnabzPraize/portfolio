@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Layout, Maximize2, X, ChevronLeft, ChevronRight, Image as ImageIcon, Sparkles } from 'lucide-react';
-import { projectData } from '../data/portfolioData';
+import { projects } from '../data/portfolioData';
 import ImageWithFallback from './ImageWithFallback';
 
-export default function AppShowcase() {
+export default function AppShowcase({ project = projects[0] }) {
   const [activeModalIndex, setActiveModalIndex] = useState(null);
 
   const openLightbox = (index) => {
@@ -17,7 +17,7 @@ export default function AppShowcase() {
   const prevImage = () => {
     if (activeModalIndex !== null) {
       setActiveModalIndex((prev) => 
-        prev === 0 ? projectData.screenshots.length - 1 : prev - 1
+        prev === 0 ? project.screenshots.length - 1 : prev - 1
       );
     }
   };
@@ -25,7 +25,7 @@ export default function AppShowcase() {
   const nextImage = () => {
     if (activeModalIndex !== null) {
       setActiveModalIndex((prev) => 
-        prev === projectData.screenshots.length - 1 ? 0 : prev + 1
+        prev === project.screenshots.length - 1 ? 0 : prev + 1
       );
     }
   };
@@ -56,13 +56,13 @@ export default function AppShowcase() {
             Application Showcase
           </h2>
           <p className="mt-4 text-base text-slate-400">
-            Explore some of the key screens and features of the Expense Tracker application.
+            Explore key screens and interface designs for {project.title}.
           </p>
         </div>
 
         {/* Gallery Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {projectData.screenshots.map((screen, idx) => (
+          {project.screenshots.map((screen, idx) => (
             <div 
               key={screen.id} 
               className="flex flex-col group cursor-pointer"
@@ -74,7 +74,7 @@ export default function AppShowcase() {
                   alt={screen.title}
                   caption={screen.caption}
                   tag={screen.tag}
-                  aspectRatio="aspect-[9/16]"
+                  objectFit={project.category === "Web Application" ? "cover" : "cover"}
                   className="w-full"
                 />
 
@@ -137,31 +137,31 @@ export default function AppShowcase() {
           </button>
 
           {/* Modal Content */}
-          <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+          <div className="max-w-2xl w-full bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
             
             <div className="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold text-white">
-                  {projectData.screenshots[activeModalIndex].title}
+                  {project.screenshots[activeModalIndex].title}
                 </h3>
                 <p className="text-xs text-slate-400">
-                  {projectData.screenshots[activeModalIndex].tag} • Screen {activeModalIndex + 1} of {projectData.screenshots.length}
+                  {project.screenshots[activeModalIndex].tag} • Screen {activeModalIndex + 1} of {project.screenshots.length}
                 </p>
               </div>
 
               <div className="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] font-mono text-indigo-400">
-                {projectData.screenshots[activeModalIndex].path}
+                {project.screenshots[activeModalIndex].path}
               </div>
             </div>
 
             <div className="p-4 overflow-y-auto flex justify-center">
-              <div className="w-full max-w-[320px]">
+              <div className="w-full max-w-xl">
                 <ImageWithFallback
-                  src={projectData.screenshots[activeModalIndex].path}
-                  alt={projectData.screenshots[activeModalIndex].title}
-                  caption={projectData.screenshots[activeModalIndex].caption}
-                  tag={projectData.screenshots[activeModalIndex].tag}
-                  aspectRatio="aspect-[9/16]"
+                  src={project.screenshots[activeModalIndex].path}
+                  alt={project.screenshots[activeModalIndex].title}
+                  caption={project.screenshots[activeModalIndex].caption}
+                  tag={project.screenshots[activeModalIndex].tag}
+                  objectFit="contain"
                   className="w-full shadow-2xl"
                 />
               </div>
@@ -169,7 +169,7 @@ export default function AppShowcase() {
 
             <div className="p-4 bg-slate-950 border-t border-slate-800 text-left">
               <p className="text-sm text-slate-300">
-                {projectData.screenshots[activeModalIndex].caption}
+                {project.screenshots[activeModalIndex].caption}
               </p>
             </div>
 
