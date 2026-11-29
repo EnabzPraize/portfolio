@@ -25,9 +25,9 @@ export const projects = [
   {
     id: "expense-tracker",
     title: "Expense Tracker",
-    label: "FEATURED MOBILE PROJECT",
+    label: "CASE STUDY 01 • MOBILE APPLICATION",
     category: "Mobile Application",
-    subtitle: "A modern mobile expense management application built with Flutter and Firebase.",
+    subtitle: "A mobile expense management application built with Flutter and Firebase.",
     shortDescription: "A completed Flutter mobile application developed to provide users with a structured way to track income, expenses, budgets, transactions, and personal financial activity.",
     
     links: {
@@ -295,7 +295,7 @@ export const projects = [
   {
     id: "job-board",
     title: "Remote Nigerian Developer Job Board",
-    label: "FEATURED WEB PROJECT",
+    label: "CASE STUDY 02 • WEB APPLICATION",
     category: "Web Application",
     subtitle: "A web platform designed to help Nigerian developers discover and explore remote job opportunities in software development and technology.",
     shortDescription: "The Remote Nigerian Developer Job Board is a web application created to make it easier for Nigerian software developers and technology professionals to discover remote job opportunities. The platform provides a focused environment for browsing relevant opportunities and connecting developers with remote roles.",
@@ -363,7 +363,7 @@ export const projects = [
       {
         id: "responsive",
         title: "Responsive Interface",
-        description: "Designed from the ground up to deliver a seamless user experience across desktop, tablet, and mobile viewports.",
+        description: "Built with a responsive multi-column layout adapting across mobile, tablet, and desktop viewports.",
         icon: "Smartphone"
       }
     ],

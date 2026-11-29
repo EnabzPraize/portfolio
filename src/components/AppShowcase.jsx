@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Layout, Maximize2, X, ChevronLeft, ChevronRight, Image as ImageIcon, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 import ImageWithFallback from './ImageWithFallback';
 
@@ -34,141 +34,154 @@ export default function AppShowcase({ project = projects[0] }) {
     const handleKeyDown = (e) => {
       if (activeModalIndex === null) return;
       if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') prevImage();
-      if (e.key === 'ArrowRight') nextImage();
+      if (e.key === 'ArrowLeft') {
+        setActiveModalIndex((prev) => 
+          prev === 0 ? project.screenshots.length - 1 : prev - 1
+        );
+      }
+      if (e.key === 'ArrowRight') {
+        setActiveModalIndex((prev) => 
+          prev === project.screenshots.length - 1 ? 0 : prev + 1
+        );
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeModalIndex]);
+  }, [activeModalIndex, project.screenshots.length]);
 
   return (
-    <section id="showcase" className="py-20 lg:py-28 bg-slate-950/90 border-t border-slate-900 relative">
+    <section id="showcase" className="py-16 sm:py-24 border-b border-[#DDD9CE]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Title & Subtitle */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider mb-4">
-            <Layout className="w-3.5 h-3.5" />
-            <span>Visual Interface</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Application Showcase
+        {/* Editorial Section Heading */}
+        <div className="text-left mb-12 pb-6 border-b border-[#DDD9CE]">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#0F5C4D] font-medium block mb-2">
+            Section 04 • Visual Catalog
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#14181F] tracking-tight">
+            Interface Plates & Screenshots
           </h2>
-          <p className="mt-4 text-base text-slate-400">
-            Explore key screens and interface designs for {project.title}.
+          <p className="mt-2 text-base text-[#4B535E] max-w-[65ch]">
+            Direct interface captures from physical device test runs of {project.title}.
           </p>
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {project.screenshots.map((screen, idx) => (
-            <div 
-              key={screen.id} 
-              className="flex flex-col group cursor-pointer"
-              onClick={() => openLightbox(idx)}
-            >
-              <div className="relative mb-3">
-                <ImageWithFallback
-                  src={screen.path}
-                  alt={screen.title}
-                  caption={screen.caption}
-                  tag={screen.tag}
-                  objectFit={project.category === "Web Application" ? "cover" : "cover"}
-                  className="w-full"
-                />
+        {/* Wider Plate Gallery (Plain screenshots, no glow, no tilt) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 text-left">
+          {project.screenshots.map((screen, idx) => {
+            const figureNumber = String(idx + 1).padStart(2, '0');
 
-                {/* Hover Lightbox Overlay Button */}
-                <div className="absolute inset-0 bg-indigo-950/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl flex items-center justify-center">
-                  <div className="px-4 py-2 rounded-xl bg-slate-900/90 border border-indigo-400/30 text-white font-medium text-xs flex items-center gap-2 shadow-xl transform translate-y-2 group-hover:translate-y-0 transition-transform">
-                    <Maximize2 className="w-4 h-4 text-indigo-400" />
-                    <span>Expand Preview</span>
+            return (
+              <figure 
+                key={screen.id} 
+                className="flex flex-col cursor-pointer group"
+                onClick={() => openLightbox(idx)}
+              >
+                {/* Plate Frame */}
+                <div className="relative mb-3 bg-[#FAF9F6] border border-[#DDD9CE] p-2 group-hover:border-[#14181F] transition-colors duration-150">
+                  <ImageWithFallback
+                    src={screen.path}
+                    alt={screen.title}
+                    caption={screen.caption}
+                    tag={screen.tag}
+                    objectFit="cover"
+                    className="w-full"
+                  />
+                  <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+                    <span className="bg-[#14181F] text-[#F2F1EC] text-[10px] font-mono px-2 py-0.5 uppercase tracking-wider">
+                      Expand
+                    </span>
                   </div>
                 </div>
-              </div>
 
-              {/* Screenshot Caption below card */}
-              <div className="text-left px-1">
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <h3 className="text-sm font-bold text-white group-hover:text-indigo-400 transition-colors">
+                {/* Editorial Caption */}
+                <figcaption className="space-y-1">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-mono text-[11px] font-semibold text-[#0F5C4D]">
+                      Fig. {figureNumber}
+                    </span>
+                    <span className="font-mono text-[10px] text-[#76808D] uppercase tracking-wider">
+                      {screen.tag}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-base font-normal text-[#14181F] group-hover:text-[#0F5C4D] transition-colors">
                     {screen.title}
                   </h3>
-                  <span className="text-[10px] font-mono text-slate-500">{screen.tag}</span>
-                </div>
-                <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                  {screen.caption}
-                </p>
-              </div>
-            </div>
-          ))}
+                  <p className="text-xs text-[#4B535E] leading-relaxed line-clamp-2">
+                    {screen.caption}
+                  </p>
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
 
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal (Clean, restrained, AA contrast) */}
       {activeModalIndex !== null && (
-        <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 bg-[#14181F]/85 flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-150">
           
           {/* Close Button */}
           <button
             onClick={closeLightbox}
-            className="absolute top-5 right-5 z-50 p-2.5 rounded-full bg-slate-900/90 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-            aria-label="Close modal"
+            className="absolute top-5 right-5 z-50 px-3 py-1.5 bg-[#FAF9F6] border border-[#DDD9CE] text-[#14181F] text-xs font-mono uppercase tracking-wider hover:bg-white transition-colors"
+            aria-label="Close image modal"
           >
-            <X className="w-6 h-6" />
+            Close [Esc]
           </button>
 
           {/* Previous Button */}
           <button
             onClick={prevImage}
-            className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
-            aria-label="Previous screenshot"
+            className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-50 p-2.5 bg-[#FAF9F6] border border-[#DDD9CE] text-[#14181F] hover:bg-white transition-colors"
+            aria-label="Previous plate"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
 
           {/* Next Button */}
           <button
             onClick={nextImage}
-            className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
-            aria-label="Next screenshot"
+            className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-50 p-2.5 bg-[#FAF9F6] border border-[#DDD9CE] text-[#14181F] hover:bg-white transition-colors"
+            aria-label="Next plate"
           >
-            <ChevronRight className="w-6 h-6" />
+            <ChevronRight className="w-5 h-5" />
           </button>
 
-          {/* Modal Content */}
-          <div className="max-w-2xl w-full bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+          {/* Modal Container */}
+          <div className="max-w-2xl w-full bg-[#FAF9F6] border border-[#DDD9CE] overflow-hidden flex flex-col max-h-[90vh] text-left">
             
-            <div className="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+            <div className="p-4 border-b border-[#DDD9CE] flex items-center justify-between">
               <div>
-                <h3 className="text-base font-bold text-white">
+                <span className="font-mono text-xs text-[#0F5C4D] font-semibold mr-2">
+                  Plate {activeModalIndex + 1} of {project.screenshots.length}
+                </span>
+                <span className="font-serif text-base text-[#14181F]">
                   {project.screenshots[activeModalIndex].title}
-                </h3>
-                <p className="text-xs text-slate-400">
-                  {project.screenshots[activeModalIndex].tag} • Screen {activeModalIndex + 1} of {project.screenshots.length}
-                </p>
+                </span>
               </div>
-
-              <div className="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] font-mono text-indigo-400">
-                {project.screenshots[activeModalIndex].path}
-              </div>
+              <span className="font-mono text-[10px] text-[#76808D] uppercase">
+                {project.screenshots[activeModalIndex].tag}
+              </span>
             </div>
 
-            <div className="p-4 overflow-y-auto flex justify-center">
-              <div className="w-full max-w-xl">
+            <div className="p-4 overflow-y-auto flex justify-center bg-white">
+              <div className="w-full max-w-md">
                 <ImageWithFallback
                   src={project.screenshots[activeModalIndex].path}
                   alt={project.screenshots[activeModalIndex].title}
                   caption={project.screenshots[activeModalIndex].caption}
                   tag={project.screenshots[activeModalIndex].tag}
                   objectFit="contain"
-                  className="w-full shadow-2xl"
+                  className="w-full"
                 />
               </div>
             </div>
 
-            <div className="p-4 bg-slate-950 border-t border-slate-800 text-left">
-              <p className="text-sm text-slate-300">
+            <div className="p-4 border-t border-[#DDD9CE] bg-[#FAF9F6]">
+              <p className="text-xs text-[#4B535E] leading-relaxed">
                 {project.screenshots[activeModalIndex].caption}
               </p>
             </div>

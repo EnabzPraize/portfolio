@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, ArrowRight, Sparkles, Smartphone, Globe, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 import ImageWithFallback from './ImageWithFallback';
 
@@ -8,49 +8,61 @@ export default function ProjectsGrid({ activeProjectId, onSelectProject }) {
     onSelectProject(projectId);
     const element = document.querySelector('#case-study');
     if (element) {
-      const offsetTop = element.getBoundingClientRect().top + window.pageYOffset - 80;
+      const offsetTop = element.getBoundingClientRect().top + window.pageYOffset - 70;
       window.scrollTo({ top: offsetTop, behavior: 'smooth' });
     }
   };
 
   return (
-    <section id="projects" className="py-20 lg:py-28 bg-slate-950 border-b border-slate-900 relative">
+    <section id="projects" className="py-16 sm:py-24 border-b border-[#DDD9CE]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Title */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider mb-4">
-            <Layers className="w-3.5 h-3.5" />
-            <span>Developer Portfolio</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Featured Projects Showcase
+        {/* Editorial Section Header */}
+        <div className="text-left mb-12 pb-6 border-b border-[#DDD9CE]">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#0F5C4D] font-medium block mb-2">
+            Index / 01
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#14181F] tracking-tight">
+            Selected Case Studies
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-400">
-            Explore case studies of mobile applications and web platforms engineered for performance and clean user experience.
+          <p className="mt-2 text-base text-[#4B535E] max-w-[65ch]">
+            In-depth documentation of completed applications, architectural decisions, and technical implementations.
           </p>
         </div>
 
-        {/* Projects Grid: 2 Columns on Desktop & Tablet, 1 Column on Mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          {projects.map((project) => {
+        {/* Editorial Case Study Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          {projects.map((project, idx) => {
             const isActive = project.id === activeProjectId;
-            const isMobile = project.category === "Mobile Application";
 
             return (
-              <div
+              <article
                 key={project.id}
-                className={`p-6 sm:p-8 rounded-3xl bg-slate-900/70 border transition-all duration-300 flex flex-col justify-between group ${
+                className={`p-6 sm:p-8 bg-[#FAF9F6] border text-left transition-colors duration-200 flex flex-col justify-between ${
                   isActive 
-                    ? 'border-indigo-500 shadow-2xl shadow-indigo-600/10 bg-slate-900' 
-                    : 'border-slate-800 hover:border-indigo-500/40 hover:bg-slate-900/90'
+                    ? 'border-[#14181F] ring-1 ring-[#14181F]' 
+                    : 'border-[#DDD9CE] hover:border-[#76808D]'
                 }`}
               >
                 <div>
-                  {/* Thumbnail Image Container */}
+                  {/* Card Header Info */}
+                  <div className="flex items-center justify-between pb-4 border-b border-[#DDD9CE] mb-6 text-xs font-mono">
+                    <span className="text-[#0F5C4D] font-medium uppercase tracking-wider">
+                      Study 0{idx + 1} • {project.category}
+                    </span>
+                    {isActive ? (
+                      <span className="text-[#14181F] font-semibold uppercase tracking-wider bg-[#E5EFEA] text-[#0F5C4D] px-2 py-0.5 border border-[#0F5C4D]/20">
+                        Active Study
+                      </span>
+                    ) : (
+                      <span className="text-[#76808D]">Available</span>
+                    )}
+                  </div>
+
+                  {/* Thumbnail Plate */}
                   <div 
                     onClick={() => scrollToCaseStudy(project.id)}
-                    className="relative mb-6 cursor-pointer overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/80 group-hover:border-indigo-500/30 transition-colors"
+                    className="cursor-pointer mb-6 border border-[#DDD9CE] bg-white p-2 hover:border-[#14181F] transition-colors"
                   >
                     <ImageWithFallback
                       src={project.heroImage}
@@ -59,69 +71,52 @@ export default function ProjectsGrid({ activeProjectId, onSelectProject }) {
                       tag={project.category}
                       isHero={true}
                       objectFit={project.heroObjectFit || "cover"}
-                      className="w-full h-64 sm:h-72"
+                      className="w-full h-56 sm:h-64"
                     />
-
-                    <div className="absolute top-4 left-4 z-10">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-800 text-xs font-mono font-medium text-slate-300">
-                        {isMobile ? <Smartphone className="w-3.5 h-3.5 text-indigo-400" /> : <Globe className="w-3.5 h-3.5 text-cyan-400" />}
-                        {project.category}
-                      </span>
-                    </div>
-
-                    {isActive && (
-                      <div className="absolute top-4 right-4 z-10">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-600 text-white text-[11px] font-mono font-semibold shadow-lg">
-                          <Sparkles className="w-3 h-3" />
-                          Viewing Case Study
-                        </span>
-                      </div>
-                    )}
                   </div>
 
-                  {/* Project Title */}
+                  {/* Title & Description */}
                   <h3 
                     onClick={() => scrollToCaseStudy(project.id)}
-                    className="text-2xl font-bold text-white mb-3 group-hover:text-indigo-300 transition-colors cursor-pointer text-left"
+                    className="font-serif text-2xl font-normal text-[#14181F] hover:text-[#0F5C4D] transition-colors cursor-pointer mb-3"
                   >
                     {project.title}
                   </h3>
 
-                  {/* Short Description */}
-                  <p className="text-sm text-slate-400 leading-relaxed text-left mb-6 line-clamp-3">
+                  <p className="text-sm text-[#4B535E] leading-relaxed max-w-[65ch] mb-6">
                     {project.shortDescription}
                   </p>
 
-                  {/* Tech Tags */}
-                  <div className="flex flex-wrap items-center gap-2 mb-6">
-                    {project.techStack.slice(0, 4).map((tech, idx) => (
+                  {/* Tech Stack Tags */}
+                  <div className="flex flex-wrap items-center gap-1.5 mb-6">
+                    {project.techStack.slice(0, 4).map((tech, techIdx) => (
                       <span
-                        key={idx}
-                        className="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60 text-xs font-mono text-slate-300"
+                        key={techIdx}
+                        className="px-2 py-0.5 bg-[#E8E6DF] border border-[#DDD9CE] text-[11px] font-mono text-[#14181F]"
                       >
                         {tech.name}
                       </span>
                     ))}
                     {project.techStack.length > 4 && (
-                      <span className="px-2 py-1 text-xs font-mono text-slate-500">
+                      <span className="px-1.5 py-0.5 text-[11px] font-mono text-[#76808D]">
                         +{project.techStack.length - 4} more
                       </span>
                     )}
                   </div>
                 </div>
 
-                {/* Card Actions */}
-                <div className="pt-4 border-t border-slate-800/60 flex items-center justify-between">
+                {/* Card Action Strip */}
+                <div className="pt-4 border-t border-[#DDD9CE] flex items-center justify-between">
                   <button
+                    type="button"
                     onClick={() => scrollToCaseStudy(project.id)}
-                    className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs transition-all ${
+                    className={`inline-flex items-center text-xs font-mono uppercase tracking-wider px-4 py-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] ${
                       isActive
-                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
-                        : 'bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white border border-slate-700 hover:border-indigo-500'
+                        ? 'bg-[#14181F] text-[#F2F1EC] hover:bg-[#0F5C4D]'
+                        : 'border border-[#14181F] text-[#14181F] hover:bg-[#14181F] hover:text-[#F2F1EC]'
                     }`}
                   >
-                    <span>View Case Study</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    {isActive ? "Reading Current Case Study" : "Open Case Study"}
                   </button>
 
                   {project.links?.github && project.links.github !== '#' && project.links.github !== 'YOUR_GITHUB_REPOSITORY_URL' && (
@@ -129,14 +124,15 @@ export default function ProjectsGrid({ activeProjectId, onSelectProject }) {
                       href={project.links.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-[#4B535E] hover:text-[#0F5C4D] transition-colors"
                       title="GitHub Repository"
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      <span>Repository</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

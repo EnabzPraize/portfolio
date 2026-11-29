@@ -1,83 +1,82 @@
 import React from 'react';
-import { FileText, Shield, Check } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 
 export default function ProjectOverview({ project = projects[0] }) {
   return (
-    <section id="overview" className="py-20 lg:py-28 relative">
+    <section id="overview" className="py-16 sm:py-24 border-b border-[#DDD9CE]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider mb-4">
-            <FileText className="w-3.5 h-3.5" />
-            <span>Core Summary</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        {/* Section Heading */}
+        <div className="text-left mb-10 pb-6 border-b border-[#DDD9CE]">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#0F5C4D] font-medium block mb-2">
+            Section 01 • Context & Objectives
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#14181F] tracking-tight">
             {project.overview.title}
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 text-left items-start">
           
-          {/* Main Description Card */}
-          <div className="lg:col-span-8 p-8 sm:p-10 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm space-y-6 text-left relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-48 h-48 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
-            
+          {/* Main Editorial Text Column (8 cols) - Max ~65ch line length */}
+          <div className="lg:col-span-8 space-y-6">
             {project.overview.paragraphs.map((paragraph, idx) => (
-              <p key={idx} className="text-slate-300 text-base sm:text-lg leading-relaxed">
+              <p 
+                key={idx} 
+                className={`text-[#4B535E] max-w-[65ch] leading-relaxed ${
+                  idx === 0 
+                    ? 'text-lg sm:text-xl text-[#14181F] font-normal' 
+                    : 'text-base sm:text-lg'
+                }`}
+              >
                 {paragraph}
               </p>
             ))}
 
-            <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-slate-800/80">
-              <div className="flex items-start gap-3">
-                <div className="p-1.5 rounded-md bg-indigo-500/10 text-indigo-400 mt-0.5">
-                  <Check className="w-4 h-4" />
-                </div>
-                <p className="text-sm text-slate-300 font-medium">Clean, component-based structure</p>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="p-1.5 rounded-md bg-indigo-500/10 text-indigo-400 mt-0.5">
-                  <Check className="w-4 h-4" />
-                </div>
-                <p className="text-sm text-slate-300 font-medium">Responsive cross-device layout</p>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="p-1.5 rounded-md bg-indigo-500/10 text-indigo-400 mt-0.5">
-                  <Check className="w-4 h-4" />
-                </div>
-                <p className="text-sm text-slate-300 font-medium">Intuitive user experience flow</p>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="p-1.5 rounded-md bg-indigo-500/10 text-indigo-400 mt-0.5">
-                  <Check className="w-4 h-4" />
-                </div>
-                <p className="text-sm text-slate-300 font-medium">Modular codebase organization</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Highlight Panel */}
-          <div className="lg:col-span-4 p-8 rounded-2xl bg-gradient-to-b from-indigo-950/40 to-slate-900/80 border border-indigo-500/20 flex flex-col justify-between text-left">
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-6">
-                <Shield className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-3">
-                Client-Ready Architecture
+            {/* Core Implementation Requirements Checklist */}
+            <div className="pt-6 border-t border-[#DDD9CE]">
+              <h3 className="text-xs font-mono uppercase tracking-wider text-[#76808D] mb-4">
+                Core Engineering Criteria
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed mb-6">
-                Engineered with clean code organization, scalable state/component containers, and responsive styling to ensure production reliability and effortless future feature expansion.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
-              <span className="text-xs font-mono text-indigo-400 uppercase tracking-wider block">Target Focus</span>
-              <p className="text-xs text-slate-300">
-                {project.shortDescription}
-              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#14181F]">
+                <li className="flex items-baseline gap-2.5">
+                  <span className="text-[#0F5C4D] font-mono text-xs font-semibold">•</span>
+                  <span>Component-isolated state and screen hierarchy</span>
+                </li>
+                <li className="flex items-baseline gap-2.5">
+                  <span className="text-[#0F5C4D] font-mono text-xs font-semibold">•</span>
+                  <span>Cross-device responsive layout without overflows</span>
+                </li>
+                <li className="flex items-baseline gap-2.5">
+                  <span className="text-[#0F5C4D] font-mono text-xs font-semibold">•</span>
+                  <span>Deterministic transaction entry and validation</span>
+                </li>
+                <li className="flex items-baseline gap-2.5">
+                  <span className="text-[#0F5C4D] font-mono text-xs font-semibold">•</span>
+                  <span>Persistent cloud records with low-latency sync</span>
+                </li>
+              </ul>
             </div>
           </div>
+
+          {/* Side Margin Note Column (4 cols) */}
+          <aside className="lg:col-span-4 bg-[#FAF9F6] border-l-2 border-[#0F5C4D] p-6 text-left space-y-4">
+            <h3 className="font-serif text-lg font-medium text-[#14181F]">
+              Engineering Discipline
+            </h3>
+            <p className="text-xs sm:text-sm text-[#4B535E] leading-relaxed">
+              Structured with clean separation between UI widgets and data models. State changes trigger targeted widget updates rather than costly full-tree rebuilds.
+            </p>
+
+            <div className="pt-4 border-t border-[#DDD9CE] space-y-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#76808D] block">
+                Target User Profile
+              </span>
+              <p className="text-xs font-mono text-[#14181F]">
+                {project.infoGrid.find(i => i.label === "Target Users")?.value || "Personal Finance"}
+              </p>
+            </div>
+          </aside>
 
         </div>
 

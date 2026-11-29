@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, Smartphone } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { developerInfo } from '../data/portfolioData';
 
 export default function Navbar() {
@@ -8,7 +8,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 15);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -18,11 +18,10 @@ export default function Navbar() {
     { name: 'Projects', href: '#projects' },
     { name: 'Overview', href: '#overview' },
     { name: 'Features', href: '#features' },
-    { name: 'Tech Stack', href: '#tech-stack' },
-    { name: 'Showcase', href: '#showcase' },
-    { name: 'Technical', href: '#technical' },
-    { name: 'Process', href: '#process' },
-    { name: 'Challenges', href: '#challenges' },
+    { name: 'Architecture', href: '#tech-stack' },
+    { name: 'Screenshots', href: '#showcase' },
+    { name: 'Engineering Notes', href: '#technical' },
+    { name: 'Outcomes', href: '#challenges' },
   ];
 
   const scrollToSection = (e, href) => {
@@ -30,7 +29,7 @@ export default function Navbar() {
     setMobileMenuOpen(false);
     const element = document.querySelector(href);
     if (element) {
-      const offsetTop = element.getBoundingClientRect().top + window.pageYOffset - 80;
+      const offsetTop = element.getBoundingClientRect().top + window.pageYOffset - 70;
       window.scrollTo({
         top: offsetTop,
         behavior: 'smooth'
@@ -40,57 +39,51 @@ export default function Navbar() {
 
   return (
     <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
         isScrolled 
-          ? 'bg-slate-950/90 backdrop-blur-md border-b border-slate-800 shadow-xl py-3.5' 
-          : 'bg-slate-950/60 backdrop-blur-sm border-b border-slate-900 py-5'
+          ? 'bg-[#F2F1EC]/95 backdrop-blur-xs border-b border-[#DDD9CE] py-3.5 shadow-[0_1px_2px_rgba(20,24,31,0.03)]' 
+          : 'bg-[#F2F1EC] border-b border-[#DDD9CE] py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Logo / Developer Name */}
+          {/* Masthead Branding */}
           <a 
             href="#hero" 
             onClick={(e) => scrollToSection(e, '#hero')}
-            className="flex items-center gap-2.5 group"
+            className="flex items-baseline gap-3 text-left group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D]"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-400 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-              <Smartphone className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="font-bold text-base tracking-tight text-white group-hover:text-indigo-400 transition-colors">
-                {developerInfo.name}
-              </span>
-              <span className="text-xs text-slate-400 block font-mono">
-                Portfolio Showcase
-              </span>
-            </div>
+            <span className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#14181F] group-hover:text-[#0F5C4D] transition-colors">
+              {developerInfo.name}
+            </span>
+            <span className="hidden md:inline-block font-mono text-[11px] uppercase tracking-wider text-[#76808D] border-l border-[#DDD9CE] pl-3">
+              Case Study Portfolio
+            </span>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={(e) => scrollToSection(e, link.href)}
-                className="text-sm font-medium text-slate-300 hover:text-indigo-400 transition-colors py-1"
+                className="text-xs font-medium tracking-normal text-[#4B535E] hover:text-[#14181F] hover:underline underline-offset-4 decoration-[#0F5C4D] decoration-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D]"
               >
                 {link.name}
               </a>
             ))}
           </nav>
 
-          {/* Desktop CTA Button */}
-          <div className="hidden lg:flex items-center gap-4">
+          {/* Contact Direct Action */}
+          <div className="hidden lg:flex items-center">
             <a
               href="#contact"
               onClick={(e) => scrollToSection(e, '#contact')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 text-white font-medium text-sm hover:from-indigo-500 hover:to-indigo-400 transition-all shadow-md shadow-indigo-600/20 active:scale-95"
+              className="inline-flex items-center text-xs font-medium px-3.5 py-1.5 border border-[#14181F] text-[#14181F] hover:bg-[#14181F] hover:text-[#F2F1EC] active:bg-[#0F5C4D] active:border-[#0F5C4D] active:text-white transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D]"
             >
-              <span>Let's Work Together</span>
-              <ArrowRight className="w-4 h-4" />
+              Get in Touch
             </a>
           </div>
 
@@ -98,24 +91,24 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors focus:outline-none"
+            className="lg:hidden p-1.5 border border-[#DDD9CE] text-[#14181F] hover:bg-[#E8E6DF] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D]"
             aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-slate-900/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-3 pb-6 animate-in slide-in-from-top duration-200">
+        <div className="lg:hidden bg-[#F2F1EC] border-b border-[#DDD9CE] px-4 pt-3 pb-6">
           <div className="flex flex-col space-y-3">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={(e) => scrollToSection(e, link.href)}
-                className="text-base font-medium text-slate-300 hover:text-indigo-400 py-2 border-b border-slate-800/60"
+                className="text-sm font-medium text-[#14181F] hover:text-[#0F5C4D] py-1.5 border-b border-[#DDD9CE]/60"
               >
                 {link.name}
               </a>
@@ -124,10 +117,9 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={(e) => scrollToSection(e, '#contact')}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-500 transition-colors"
+                className="w-full inline-flex items-center justify-center text-xs font-medium px-4 py-2.5 border border-[#14181F] bg-[#14181F] text-[#F2F1EC] hover:bg-[#0F5C4D] hover:border-[#0F5C4D] transition-colors"
               >
-                <span>Let's Work Together</span>
-                <ArrowRight className="w-4 h-4" />
+                Get in Touch
               </a>
             </div>
           </div>
