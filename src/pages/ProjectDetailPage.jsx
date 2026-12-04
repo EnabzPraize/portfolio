@@ -137,15 +137,24 @@ export default function ProjectDetailPage({ projectId }) {
 
                 {hasFigma && (
                   isRealUrl(project.links.figma) ? (
-                    <a
-                      href={project.links.figma}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-3 bg-[#0F5C4D] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#0A4338] transition-colors"
-                    >
-                      <span>Figma Prototype</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+                    project.links.figma.startsWith('/') ? (
+                      <Link
+                        to={project.links.figma}
+                        className="inline-flex items-center gap-2 px-5 py-3 bg-[#0F5C4D] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#0A4338] transition-colors"
+                      >
+                        <span>Figma Prototype</span>
+                      </Link>
+                    ) : (
+                      <a
+                        href={project.links.figma}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-3 bg-[#0F5C4D] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#0A4338] transition-colors"
+                      >
+                        <span>Figma Prototype</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )
                   ) : (
                     <span className="px-4 py-2.5 border border-dashed border-[#C6C1B3] bg-[#FAF9F6] text-xs font-mono text-[#76808D]">
                       Figma: {project.links.figma}

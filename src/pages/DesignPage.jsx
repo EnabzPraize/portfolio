@@ -106,15 +106,24 @@ export default function DesignPage() {
                     </Link>
 
                     {hasRealFigma ? (
-                      <a
-                        href={project.links.figma}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#14181F] text-[#14181F] text-xs font-mono uppercase tracking-wider hover:bg-[#14181F] hover:text-[#F2F1EC] transition-colors"
-                      >
-                        <span>Open in Figma</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
+                      project.links.figma.startsWith('/') ? (
+                        <Link
+                          to={project.links.figma}
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#14181F] text-[#14181F] text-xs font-mono uppercase tracking-wider hover:bg-[#14181F] hover:text-[#F2F1EC] transition-colors"
+                        >
+                          <span>Open in Figma</span>
+                        </Link>
+                      ) : (
+                        <a
+                          href={project.links.figma}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#14181F] text-[#14181F] text-xs font-mono uppercase tracking-wider hover:bg-[#14181F] hover:text-[#F2F1EC] transition-colors"
+                        >
+                          <span>Open in Figma</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )
                     ) : (
                       <span className="text-xs font-mono text-[#76808D]">
                         Figma: {project.links?.figma || '[PLACEHOLDER: Add Figma link]'}

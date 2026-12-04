@@ -1,13 +1,26 @@
-import React from 'react';
-import { Mail, ExternalLink } from 'lucide-react';
+import React, { useState } from 'react';
+import { Mail, ExternalLink, Copy, Check } from 'lucide-react';
 import { developerInfo } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from '../components/Icons';
 
 export default function ContactPage() {
+  const [copied, setCopied] = useState(false);
+
   const hasRealLinkedin =
     developerInfo.socials.linkedin &&
     !developerInfo.socials.linkedin.startsWith('[PLACEHOLDER') &&
     developerInfo.socials.linkedin.trim() !== '';
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(developerInfo.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback if clipboard API is unavailable
+      window.location.href = `mailto:${developerInfo.email}`;
+    }
+  };
 
   return (
     <div className="pt-28 pb-20 sm:pt-36 sm:pb-28 page-reveal">
@@ -46,13 +59,25 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <a
-              href={`mailto:${developerInfo.email}`}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#0F5C4D] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#0A4338] transition-colors"
-            >
-              <span>Send Email</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={`mailto:${developerInfo.email}`}
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#0F5C4D] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#0A4338] transition-colors"
+              >
+                <span>Send Email</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-3 border border-[#14181F] bg-white text-[#14181F] text-xs font-mono uppercase tracking-wider hover:bg-[#14181F] hover:text-[#F2F1EC] transition-colors cursor-pointer"
+                title="Copy email address"
+              >
+                {copied ? <Check className="w-3.5 h-3.5 text-[#0F5C4D]" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copied ? 'Copied' : 'Copy'}</span>
+              </button>
+            </div>
           </div>
 
           {/* LinkedIn */}

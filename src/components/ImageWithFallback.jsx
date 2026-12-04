@@ -48,12 +48,12 @@ export default function ImageWithFallback({
   }
 
   return (
-    <div className={`relative bg-white border border-[#DDD9CE] p-1.5 sm:p-2 ${className}`}>
+    <div className={`relative overflow-hidden bg-white border border-[#DDD9CE] p-1.5 sm:p-2 ${className}`}>
       <img
         src={src}
         alt={alt || "Application screenshot"}
         onError={() => setImageError(true)}
-        className={`w-full block ${isContain ? 'h-auto max-h-[560px] object-contain mx-auto' : 'h-full object-cover'}`}
+        className={`w-full block ${isContain ? 'h-full max-h-[560px] object-contain mx-auto' : 'h-full object-cover object-top'}`}
         loading="lazy"
       />
     </div>

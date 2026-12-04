@@ -13,21 +13,21 @@ export const developerInfo = {
   bio: "Specializing in Flutter cross-platform mobile applications, React.js web development, Firebase backend architecture, and clean user interfaces.",
   socials: {
     github: "https://github.com/EnabzPraize",
-    linkedin: "[PLACEHOLDER: https://linkedin.com/in/your-profile]",
+    linkedin: "https://www.linkedin.com/in/praise-enaburekhan-42a525301/",
     upwork: "", // Conditionally renders when populated
     twitter: "",
   }
 };
 
 export const aboutData = {
-  photo: "/images/profile-placeholder.jpg", // [PLACEHOLDER: Add your photo at public/images/profile.jpg and update this path]
-  photoNote: "[PLACEHOLDER: Replace with your portrait photo in public/images/]",
-  cvUrl: "", // [PLACEHOLDER: Add your CV PDF to public/cv.pdf and set cvUrl to '/cv.pdf']
+  photo: "/images/profile.jpg", // [PLACEHOLDER: Add your photo at public/images/profile.jpg and update this path]
+  // photoNote: "/public/images/profile.jpeg",
+  cvUrl: "/cv.pdf", // [PLACEHOLDER: Add your CV PDF to public/cv.pdf and set cvUrl to '/cv.pdf']
   cvNote: "[PLACEHOLDER: Add your CV PDF to public/cv.pdf and set cvUrl in portfolioData.js]",
   story: [
     "I am Enaburekhan Praise, a software developer working across web and mobile, and a UI/UX designer.",
     "I build cross-platform mobile applications with Flutter and Firebase, responsive web applications with React and Tailwind CSS, and interface prototypes in Figma.",
-    "[PLACEHOLDER: Add 1–2 sentences here about how you started, what kind of problems you enjoy solving, or what you are looking for next.]"
+    "I enjoy building apps that are simple to use and solve real problems, from mobile apps like my Expense Tracker to web platforms like a remote job board for Nigerian developers. I'm now looking for a software developer or UI/UX design role where I can build and design products people actually use."
   ],
   skills: [
     {
@@ -413,8 +413,8 @@ export const projects = [
       { name: "React.js", category: "Frontend", desc: "UI Library & Component Architecture" },
       { name: "Tailwind CSS", category: "Styling", desc: "Utility-First CSS Framework" },
       { name: "JavaScript", category: "Language", desc: "Core Application Logic" },
-      { name: "[Backend / Database]", category: "Backend", desc: "Editable Backend Placeholder" },
-      { name: "[API / External Services]", category: "Networking", desc: "Editable API Placeholder" },
+      { name: "Vite", category: "Build Tool", desc: "Fast Development & Bundling" },
+      { name: "Vercel", category: "Deployment", desc: "Continuous Web Hosting" },
       { name: "Git", category: "VCS", desc: "Version Control" },
       { name: "GitHub", category: "Repository", desc: "Code Repository" }
     ],
@@ -494,7 +494,7 @@ export const projects = [
       },
       {
         title: "Data Handling",
-        description: "[Describe how job listing data is retrieved and managed]",
+        description: "Structured job listing records with client-side keyword search, category filtering, and instant state updates.",
         badge: "Data Layer",
         icon: "DatabaseBackup"
       }
@@ -563,62 +563,85 @@ export const projects = [
     title: "HR Onboarding Portal",
     label: "CASE STUDY 03 • UI/UX DESIGN",
     category: "UI/UX Design",
-    role: "[PLACEHOLDER: UI/UX Designer — Wireframing, User Flows & Interactive Prototype]",
-    problem: "[PLACEHOLDER: Describe the problem — e.g. New hires often face fragmented onboarding emails, missing paperwork, and unclear first-week checklists. This portal prototype unifies document submission, team introductions, and task tracking in one dashboard.]",
-    whatILearned: "[PLACEHOLDER: Describe what you learned — e.g. Designing multi-step onboarding checklists with clear progress indicators reduced perceived complexity during user flow reviews.]",
-    subtitle: "[PLACEHOLDER: An interactive UI/UX prototype for managing new-hire onboarding workflows, checklists, and document submission.]",
-    shortDescription: "[PLACEHOLDER: A structured HR onboarding portal prototype designed in Figma to guide new employees through document verification, role setup, and first-week milestones.]",
+    role: "UI/UX Designer — Employee & HR Dashboard Flows",
+    problem: "New hires can feel lost in their first weeks, and HR can't easily see who is stuck.",
+    whatILearned: "Locked modules and a progress bar keep new hires on track. The certificate and the \"HR notified\" message give a clear ending. HR gets one place to track people and send reminders.",
+    subtitle: "An interactive onboarding portal prototype for new employees and the HR team that onboards them.",
+    shortDescription: "Designed for new employees and the HR team that onboards them. Includes an employee learning path with locked modules, video lessons with notes, and a completion certificate, alongside an HR dashboard with completion numbers, reminders, a programme builder, and a 5-step company setup.",
 
     links: {
-      figma: "[PLACEHOLDER: https://www.figma.com/file/...]",
+      figma: "https://www.figma.com/design/d6uaCB8sEF8O6GE9jagK3N/HR-Onboarding-Prototype?node-id=51-2&p=f&t=FilUBBr5VnRNrPu9-0",
       liveDemo: "",
       github: "",
     },
 
-    heroImage: "/images/design/hr-onboarding-cover.png", // [PLACEHOLDER: Add prototype cover image]
+    heroImage: "/images/hr-design/hr-onboarding-cover.png",
     heroObjectFit: "cover",
 
     infoGrid: [
       { label: "Project Type", value: "UI/UX Prototype", icon: "Layers" },
-      { label: "Target Users", value: "HR Teams & New Hires", icon: "UserCheck" },
+      { label: "Target Users", value: "New Hires & HR Teams", icon: "UserCheck" },
       { label: "Platform", value: "Web Dashboard", icon: "Globe" },
       { label: "Design Tool", value: "Figma", icon: "Code2" },
       { label: "Deliverable", value: "Interactive Prototype", icon: "CheckCircle2" },
-      { label: "Status", value: "Prototype", icon: "CheckCircle2" },
+      { label: "Status", value: "Completed Prototype", icon: "CheckCircle2" },
     ],
+
+    overview: {
+      title: "What I Designed",
+      paragraphs: [
+        "Who it's for: New employees, and the HR team that onboards them.",
+        "Employee side: A step-by-step learning path with a progress bar, locked modules, video lessons with notes, and a completion certificate.",
+        "HR side: A dashboard with completion numbers, an employee list with reminders, a programme builder, and a 5-step company setup."
+      ]
+    },
 
     techStack: [
       { name: "Figma", category: "Design", desc: "UI Design & Interactive Prototyping" },
       { name: "Design System", category: "Architecture", desc: "Reusable Components & Tokens" },
-      { name: "User Flows", category: "UX", desc: "Step-by-Step Onboarding Journey" },
+      { name: "User Flows", category: "UX", desc: "Employee & HR Onboarding Journeys" },
       { name: "Wireframing", category: "UX", desc: "Low-to-High Fidelity Layouts" },
     ],
 
     screenshots: [
       {
         id: 1,
-        title: "Onboarding Dashboard",
-        caption: "[PLACEHOLDER: Main new-hire dashboard showing task completion progress and upcoming milestones.]",
-        path: "/images/design/hr-onboarding-1.png",
-        tag: "Dashboard"
+        title: "Employee Learning Path",
+        caption: "Step-by-step learning path with a progress bar and locked modules to keep new hires on track.",
+        path: "/images/hr-design/hr-onboarding-cover.png",
+        tag: "Employee Side"
       },
       {
         id: 2,
-        title: "Document Checklist",
-        caption: "[PLACEHOLDER: Step-by-step document upload and verification status view.]",
-        path: "/images/design/hr-onboarding-2.png",
-        tag: "Workflow"
+        title: "Video Lessons & Notes",
+        caption: "Focused lesson view pairing onboarding videos with structured notes before unlocking the next module.",
+        path: "/images/hr-design/hr-onboarding-2.png",
+        tag: "Employee Side"
       },
       {
         id: 3,
-        title: "Team & Role Overview",
-        caption: "[PLACEHOLDER: Directory and first-week schedule for new employees.]",
-        path: "/images/design/hr-onboarding-3.png",
-        tag: "Directory"
+        title: "Completion Certificate",
+        caption: "Clear onboarding finish state displaying the completion certificate and an \"HR notified\" confirmation.",
+        path: "/images/hr-design/hr-onboarding-3.png",
+        tag: "Employee Side"
+      },
+      {
+        id: 4,
+        title: "HR Dashboard & Reminders",
+        caption: "HR overview showing completion numbers, employee progress list, and direct reminder actions.",
+        path: "/images/hr-design/hr-onboarding-4.png",
+        tag: "HR Side"
+      },
+      {
+        id: 5,
+        title: "Programme Builder & 5-Step Setup",
+        caption: "Tools for HR teams to build onboarding programmes and configure company details in five guided steps.",
+        path: "/images/hr-design/hr-onboarding-5.png",
+        tag: "HR Side"
       }
     ],
 
-    designNote: "[PLACEHOLDER: Short note on the HR Onboarding Portal prototype — e.g. Focused on reducing cognitive load for first-day hires by grouping tasks into clear daily stages with persistent progress feedback.]",
+    designNote: "Locked modules and a progress bar keep new hires on track. The certificate and the \"HR notified\" message give a clear ending. HR gets one place to track people and send reminders.",
   },
 
   // -------------------------------------------------------------
@@ -629,29 +652,38 @@ export const projects = [
     title: "School Website Prototype",
     label: "CASE STUDY 04 • UI/UX DESIGN",
     category: "UI/UX Design",
-    role: "[PLACEHOLDER: UI/UX Designer — Information Architecture, Visual Design & Prototyping]",
-    problem: "[PLACEHOLDER: Describe the problem — e.g. Prospective parents and students struggled to find admissions dates, curriculum details, and campus contact information on cluttered school websites. This prototype restructures navigation around key user journeys.]",
-    whatILearned: "[PLACEHOLDER: Describe what you learned — e.g. Organizing content around parent, student, and admissions paths improved scannability across both desktop and mobile breakpoints.]",
-    subtitle: "[PLACEHOLDER: A responsive school website UI/UX prototype focused on clear admissions navigation, academic programs, and campus announcements.]",
-    shortDescription: "[PLACEHOLDER: A clean, accessible school website prototype designed in Figma with dedicated flows for admissions, academic departments, news, and parent inquiries.]",
+    role: "UI/UX Designer — Information Architecture, Web & Dashboard Flows",
+    problem: "Parents and prospective students struggle to find admissions dates, fees, and academic details on cluttered school websites, while school staff lack a clear dashboard to manage inquiries and announcements.",
+    whatILearned: "Structuring the navigation around parent, student, and admissions paths cuts down search friction. Grouping key calendar dates, department cards, and a direct inquiry form makes the experience predictable on both desktop and mobile.",
+    subtitle: "A responsive school website and portal prototype for prospective parents, students, and school administrators.",
+    shortDescription: "Designed for prospective parents, students, and school administrators. Features a clear admissions homepage, academic programme directory, mobile inquiry flow, and an admin overview for announcements and applications.",
 
     links: {
-      figma: "[PLACEHOLDER: https://www.figma.com/file/...]",
+      figma: "/404",
       liveDemo: "",
       github: "",
     },
 
-    heroImage: "/images/design/school-website-cover.png", // [PLACEHOLDER: Add prototype cover image]
+    heroImage: "/images/sd-design/school-home.jpeg",
     heroObjectFit: "cover",
 
     infoGrid: [
       { label: "Project Type", value: "UI/UX Prototype", icon: "Layers" },
-      { label: "Target Users", value: "Parents & Students", icon: "UserCheck" },
+      { label: "Target Users", value: "Parents, Students & Staff", icon: "UserCheck" },
       { label: "Platform", value: "Responsive Web", icon: "Globe" },
       { label: "Design Tool", value: "Figma", icon: "Code2" },
       { label: "Deliverable", value: "Web & Mobile Screens", icon: "Smartphone" },
-      { label: "Status", value: "Prototype", icon: "CheckCircle2" },
+      { label: "Status", value: "Completed Prototype", icon: "CheckCircle2" },
     ],
+
+    overview: {
+      title: "What I Designed",
+      paragraphs: [
+        "Who it's for: Prospective parents, students, and the school administration team.",
+        "Public site side: A clear admissions homepage, academic department directory, term calendar highlights, and a step-by-step parent inquiry form.",
+        "Admin side: A structured dashboard view for posting campus announcements, reviewing admissions inquiries, and updating key term dates."
+      ]
+    },
 
     techStack: [
       { name: "Figma", category: "Design", desc: "Responsive Web & Mobile Screens" },
@@ -663,28 +695,35 @@ export const projects = [
     screenshots: [
       {
         id: 1,
-        title: "Homepage & Admissions Hero",
-        caption: "[PLACEHOLDER: Landing page introducing the school, academic calendar highlights, and admissions CTA.]",
-        path: "/images/design/school-website-1.png",
-        tag: "Landing Page"
+        title: "Home Screen",
+        caption: "The welcoming landing page and first screen visitors see, introducing the school portal and guiding users to sign up or log in.",
+        path: "/images/sd-design/school-home.jpeg",
+        tag: "Welcome Page"
       },
       {
         id: 2,
-        title: "Academic Programs",
-        caption: "[PLACEHOLDER: Structured breakdown of departments, grade levels, and curriculum overview.]",
-        path: "/images/design/school-website-2.png",
-        tag: "Academics"
+        title: "Sign Up Screen",
+        caption: "Account registration screen allowing new students and teachers to create their profiles and choose their role.",
+        path: "/images/sd-design/school-signup.jpeg",
+        tag: "Authentication"
       },
       {
         id: 3,
-        title: "Mobile Navigation & Inquiry",
-        caption: "[PLACEHOLDER: Mobile-responsive layout and parent inquiry form.]",
-        path: "/images/design/school-website-3.png",
-        tag: "Mobile View"
+        title: "Student Dashboard",
+        caption: "Dedicated student workspace displaying enrolled courses, upcoming assignments, class schedules, and grade progress.",
+        path: "/images/sd-design/school-student-dashboard.jpeg",
+        tag: "Student Side"
+      },
+      {
+        id: 4,
+        title: "Teacher's Dashboard",
+        caption: "Instructor control panel for managing classes, tracking student attendance and submissions, and posting announcements.",
+        path: "/images/sd-design/school-teacher-dashboard.jpeg",
+        tag: "Teacher Side"
       }
     ],
 
-    designNote: "[PLACEHOLDER: Short note on the School Website Prototype — e.g. Prioritized clear hierarchy for admissions deadlines and mobile readability so parents can find key dates in two clicks.]",
+    designNote: "Grouping navigation around admissions, academics, and parent inquiries keeps key dates and actions within two clicks on both desktop and mobile.",
   }
 ];
 

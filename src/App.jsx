@@ -8,6 +8,7 @@ import ProjectDetailPage from './pages/ProjectDetailPage';
 import DesignPage from './pages/DesignPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function PageView() {
   const { currentPath } = useRouter();
@@ -33,8 +34,7 @@ function PageView() {
     return <ContactPage />;
   }
 
-  // Fallback to Home for unknown top-level routes
-  return <HomePage />;
+  return <NotFoundPage />;
 }
 
 export default function App() {
