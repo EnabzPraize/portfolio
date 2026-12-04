@@ -6,16 +6,47 @@
 
 export const developerInfo = {
   name: "Enaburekhan Praise",
-  title: "Flutter & React.js Developer | Firebase",
+  tagline: "Software developer (web and mobile) and UI/UX designer.",
+  title: "Flutter & React.js Developer | Firebase | UI/UX Designer",
   email: "enaburekhanpraise@gmail.com", 
   location: "Available Worldwide (Remote)",
   bio: "Specializing in Flutter cross-platform mobile applications, React.js web development, Firebase backend architecture, and clean user interfaces.",
   socials: {
     github: "https://github.com/EnabzPraize",
-    // linkedin: "https://linkedin.com/in/your-profile",
+    linkedin: "[PLACEHOLDER: https://linkedin.com/in/your-profile]",
     upwork: "", // Conditionally renders when populated
     twitter: "",
   }
+};
+
+export const aboutData = {
+  photo: "/images/profile-placeholder.jpg", // [PLACEHOLDER: Add your photo at public/images/profile.jpg and update this path]
+  photoNote: "[PLACEHOLDER: Replace with your portrait photo in public/images/]",
+  cvUrl: "", // [PLACEHOLDER: Add your CV PDF to public/cv.pdf and set cvUrl to '/cv.pdf']
+  cvNote: "[PLACEHOLDER: Add your CV PDF to public/cv.pdf and set cvUrl in portfolioData.js]",
+  story: [
+    "I am Enaburekhan Praise, a software developer working across web and mobile, and a UI/UX designer.",
+    "I build cross-platform mobile applications with Flutter and Firebase, responsive web applications with React and Tailwind CSS, and interface prototypes in Figma.",
+    "[PLACEHOLDER: Add 1–2 sentences here about how you started, what kind of problems you enjoy solving, or what you are looking for next.]"
+  ],
+  skills: [
+    {
+      group: "Mobile Development",
+      items: ["Flutter", "Dart", "Provider & ChangeNotifier", "Firebase Auth", "Firebase Realtime Database", "REST APIs"]
+    },
+    {
+      group: "Web Development",
+      items: ["React.js", "JavaScript", "Tailwind CSS", "HTML5 & CSS3", "Vite", "Responsive Layouts"]
+    },
+    {
+      group: "UI/UX Design",
+      items: ["Figma", "Wireframing", "Interactive Prototyping", "Design Systems", "User Flows", "Responsive UI"]
+    },
+    {
+      group: "Tools & Workflow",
+      items: ["Git", "GitHub", "Vercel", "VS Code", "Flutterwave Integration"]
+    }
+  ]
 };
 
 export const projects = [
@@ -27,11 +58,16 @@ export const projects = [
     title: "Expense Tracker",
     label: "CASE STUDY 01 • MOBILE APPLICATION",
     category: "Mobile Application",
+    role: "Mobile Developer & UI Designer (Solo Build)",
+    problem: "Personal finance apps often bury basic debit/credit entry behind multi-step forms or fail to keep local screen state in sync with cloud storage across nested tabs. Users needed a structured mobile app to record income and expenses, enforce category budgets, and view spending charts with persistent Firebase sync.",
+    whatILearned: "Structuring shared state with Provider and ChangeNotifier prevented state desynchronization between the dashboard, transaction ledger, and budget screens. Designing a unified transaction schema for debit, credit, and wallet transfers kept Firebase Realtime Database queries clean and predictable.",
     subtitle: "A mobile expense management application built with Flutter and Firebase.",
     shortDescription: "A completed Flutter mobile application developed to provide users with a structured way to track income, expenses, budgets, transactions, and personal financial activity.",
     
     links: {
       github: "https://github.com/EnabzPraize/expense-tracker-app.git",
+      liveDemo: "",
+      figma: "",
     },
 
     heroImage: "/images/expense-tracker/hero1.png",
@@ -297,12 +333,16 @@ export const projects = [
     title: "Remote Nigerian Developer Job Board",
     label: "CASE STUDY 02 • WEB APPLICATION",
     category: "Web Application",
+    role: "Frontend Developer & UI Designer",
+    problem: "Nigerian software developers searching for remote roles often have to sift through global job boards that either exclude their region or bury tech-stack filters. The goal was to build a focused, fast-filtering job board tailored to remote opportunities accessible from Nigeria.",
+    whatILearned: "Building multi-parameter search and filter controls in React taught me how to keep filter state predictable across desktop sidebars and mobile filter drawers without duplicating UI logic.",
     subtitle: "A web platform designed to help Nigerian developers discover and explore remote job opportunities in software development and technology.",
     shortDescription: "The Remote Nigerian Developer Job Board is a web application created to make it easier for Nigerian software developers and technology professionals to discover remote job opportunities. The platform provides a focused environment for browsing relevant opportunities and connecting developers with remote roles.",
     
     links: {
-      github: "https://github.com/EnabzPraize/devremote-ng.git", // Editable placeholder link
-      liveDemo: "https://devremote-ng-ruddy.vercel.app/", // Editable placeholder link
+      github: "https://github.com/EnabzPraize/devremote-ng.git",
+      liveDemo: "https://devremote-ng-ruddy.vercel.app/",
+      figma: "",
     },
 
     heroImage: "/images/job-board/hero.png",
@@ -513,6 +553,138 @@ export const projects = [
         { label: "Tech Stack", value: "React & Tailwind CSS", note: "Component Architecture" }
       ]
     }
+  },
+
+  // -------------------------------------------------------------
+  // PROJECT 3: HR ONBOARDING PORTAL (UI/UX PROTOTYPE)
+  // -------------------------------------------------------------
+  {
+    id: "hr-onboarding-portal",
+    title: "HR Onboarding Portal",
+    label: "CASE STUDY 03 • UI/UX DESIGN",
+    category: "UI/UX Design",
+    role: "[PLACEHOLDER: UI/UX Designer — Wireframing, User Flows & Interactive Prototype]",
+    problem: "[PLACEHOLDER: Describe the problem — e.g. New hires often face fragmented onboarding emails, missing paperwork, and unclear first-week checklists. This portal prototype unifies document submission, team introductions, and task tracking in one dashboard.]",
+    whatILearned: "[PLACEHOLDER: Describe what you learned — e.g. Designing multi-step onboarding checklists with clear progress indicators reduced perceived complexity during user flow reviews.]",
+    subtitle: "[PLACEHOLDER: An interactive UI/UX prototype for managing new-hire onboarding workflows, checklists, and document submission.]",
+    shortDescription: "[PLACEHOLDER: A structured HR onboarding portal prototype designed in Figma to guide new employees through document verification, role setup, and first-week milestones.]",
+
+    links: {
+      figma: "[PLACEHOLDER: https://www.figma.com/file/...]",
+      liveDemo: "",
+      github: "",
+    },
+
+    heroImage: "/images/design/hr-onboarding-cover.png", // [PLACEHOLDER: Add prototype cover image]
+    heroObjectFit: "cover",
+
+    infoGrid: [
+      { label: "Project Type", value: "UI/UX Prototype", icon: "Layers" },
+      { label: "Target Users", value: "HR Teams & New Hires", icon: "UserCheck" },
+      { label: "Platform", value: "Web Dashboard", icon: "Globe" },
+      { label: "Design Tool", value: "Figma", icon: "Code2" },
+      { label: "Deliverable", value: "Interactive Prototype", icon: "CheckCircle2" },
+      { label: "Status", value: "Prototype", icon: "CheckCircle2" },
+    ],
+
+    techStack: [
+      { name: "Figma", category: "Design", desc: "UI Design & Interactive Prototyping" },
+      { name: "Design System", category: "Architecture", desc: "Reusable Components & Tokens" },
+      { name: "User Flows", category: "UX", desc: "Step-by-Step Onboarding Journey" },
+      { name: "Wireframing", category: "UX", desc: "Low-to-High Fidelity Layouts" },
+    ],
+
+    screenshots: [
+      {
+        id: 1,
+        title: "Onboarding Dashboard",
+        caption: "[PLACEHOLDER: Main new-hire dashboard showing task completion progress and upcoming milestones.]",
+        path: "/images/design/hr-onboarding-1.png",
+        tag: "Dashboard"
+      },
+      {
+        id: 2,
+        title: "Document Checklist",
+        caption: "[PLACEHOLDER: Step-by-step document upload and verification status view.]",
+        path: "/images/design/hr-onboarding-2.png",
+        tag: "Workflow"
+      },
+      {
+        id: 3,
+        title: "Team & Role Overview",
+        caption: "[PLACEHOLDER: Directory and first-week schedule for new employees.]",
+        path: "/images/design/hr-onboarding-3.png",
+        tag: "Directory"
+      }
+    ],
+
+    designNote: "[PLACEHOLDER: Short note on the HR Onboarding Portal prototype — e.g. Focused on reducing cognitive load for first-day hires by grouping tasks into clear daily stages with persistent progress feedback.]",
+  },
+
+  // -------------------------------------------------------------
+  // PROJECT 4: SCHOOL WEBSITE PROTOTYPE (UI/UX PROTOTYPE)
+  // -------------------------------------------------------------
+  {
+    id: "school-website-prototype",
+    title: "School Website Prototype",
+    label: "CASE STUDY 04 • UI/UX DESIGN",
+    category: "UI/UX Design",
+    role: "[PLACEHOLDER: UI/UX Designer — Information Architecture, Visual Design & Prototyping]",
+    problem: "[PLACEHOLDER: Describe the problem — e.g. Prospective parents and students struggled to find admissions dates, curriculum details, and campus contact information on cluttered school websites. This prototype restructures navigation around key user journeys.]",
+    whatILearned: "[PLACEHOLDER: Describe what you learned — e.g. Organizing content around parent, student, and admissions paths improved scannability across both desktop and mobile breakpoints.]",
+    subtitle: "[PLACEHOLDER: A responsive school website UI/UX prototype focused on clear admissions navigation, academic programs, and campus announcements.]",
+    shortDescription: "[PLACEHOLDER: A clean, accessible school website prototype designed in Figma with dedicated flows for admissions, academic departments, news, and parent inquiries.]",
+
+    links: {
+      figma: "[PLACEHOLDER: https://www.figma.com/file/...]",
+      liveDemo: "",
+      github: "",
+    },
+
+    heroImage: "/images/design/school-website-cover.png", // [PLACEHOLDER: Add prototype cover image]
+    heroObjectFit: "cover",
+
+    infoGrid: [
+      { label: "Project Type", value: "UI/UX Prototype", icon: "Layers" },
+      { label: "Target Users", value: "Parents & Students", icon: "UserCheck" },
+      { label: "Platform", value: "Responsive Web", icon: "Globe" },
+      { label: "Design Tool", value: "Figma", icon: "Code2" },
+      { label: "Deliverable", value: "Web & Mobile Screens", icon: "Smartphone" },
+      { label: "Status", value: "Prototype", icon: "CheckCircle2" },
+    ],
+
+    techStack: [
+      { name: "Figma", category: "Design", desc: "Responsive Web & Mobile Screens" },
+      { name: "Information Architecture", category: "UX", desc: "Navigation & Sitemap" },
+      { name: "Typography & Grid", category: "Visual", desc: "Editorial Layout System" },
+      { name: "Interactive Flows", category: "Prototyping", desc: "Admissions & Inquiry Flow" },
+    ],
+
+    screenshots: [
+      {
+        id: 1,
+        title: "Homepage & Admissions Hero",
+        caption: "[PLACEHOLDER: Landing page introducing the school, academic calendar highlights, and admissions CTA.]",
+        path: "/images/design/school-website-1.png",
+        tag: "Landing Page"
+      },
+      {
+        id: 2,
+        title: "Academic Programs",
+        caption: "[PLACEHOLDER: Structured breakdown of departments, grade levels, and curriculum overview.]",
+        path: "/images/design/school-website-2.png",
+        tag: "Academics"
+      },
+      {
+        id: 3,
+        title: "Mobile Navigation & Inquiry",
+        caption: "[PLACEHOLDER: Mobile-responsive layout and parent inquiry form.]",
+        path: "/images/design/school-website-3.png",
+        tag: "Mobile View"
+      }
+    ],
+
+    designNote: "[PLACEHOLDER: Short note on the School Website Prototype — e.g. Prioritized clear hierarchy for admissions deadlines and mobile readability so parents can find key dates in two clicks.]",
   }
 ];
 
