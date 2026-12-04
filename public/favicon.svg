@@ -1,34 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
-  <defs>
-    <!-- Background Gradient -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#020617" />
-    </linearGradient>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Editorial Ink Background -->
+  <rect width="512" height="512" rx="48" fill="#14181F" />
+  <!-- Subtle Inner Hairline -->
+  <rect x="20" y="20" width="472" height="472" rx="32" fill="none" stroke="#2A313D" stroke-width="4" />
 
-    <!-- Accent Gradient for EP initials -->
-    <linearGradient id="epGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#818cf8" />
-      <stop offset="50%" stop-color="#6366f1" />
-      <stop offset="100%" stop-color="#38bdf8" />
-    </linearGradient>
-  </defs>
+  <!-- Deep Green Editorial Accent Bar -->
+  <rect x="96" y="376" width="320" height="16" fill="#0F5C4D" />
 
-  <!-- Outer Rounded Square Background Badge -->
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)" stroke="rgba(99, 102, 241, 0.4)" stroke-width="8" />
-  
-  <!-- Inner Subtle Border Glow Ring -->
-  <rect x="32" y="32" width="448" height="448" rx="96" fill="none" stroke="url(#epGrad)" stroke-width="4" opacity="0.5" />
-
-  <!-- Styled EP Monogram -->
-  <g transform="translate(108, 126)">
-    <!-- Letter E -->
-    <path d="M 0,0 L 110,0 C 130,0 140,10 140,24 C 140,38 130,48 110,48 L 48,48 L 48,106 L 96,106 C 112,106 120,114 120,126 C 120,138 112,146 96,146 L 48,146 L 48,212 L 114,212 C 134,212 144,222 144,236 C 144,250 134,260 114,260 L 0,260 L 0,0 Z" fill="url(#epGrad)" />
-
-    <!-- Letter P -->
-    <path d="M 152,0 L 235,0 C 275,0 295,20 295,58 C 295,96 275,116 235,116 L 200,116 L 200,236 C 200,250 190,260 176,260 C 162,260 152,250 152,236 L 152,0 Z M 200,44 L 200,72 L 230,72 C 244,72 250,66 250,58 C 250,50 244,44 230,44 L 200,44 Z" fill="url(#epGrad)" />
-
-    <!-- Cyan Accent Dot -->
-    <circle cx="282" cy="236" r="18" fill="#38bdf8" />
-  </g>
+  <!-- Crisp Paper EP Monogram -->
+  <text
+    x="256"
+    y="316"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="236"
+    font-weight="600"
+    letter-spacing="-6"
+    fill="#F2F1EC"
+  >EP</text>
 </svg>
